@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import ProfCard from "@/components/profs/ProfCard";
 import PageHero from "@/components/ui/PageHero";
 import HandUnderline from "@/components/ui/HandUnderline";
-import AvatarStack from "@/components/ui/AvatarStack";
+import TeamWall from "@/components/profs/TeamWall";
 import SchoolLogosSection from "@/components/sections/SchoolLogosSection";
 import HowItWorksSection from "@/components/sections/HowItWorksSection";
 import CTASection from "@/components/sections/CTASection";
@@ -36,13 +36,13 @@ export default function ProfsPage() {
             en maths et sa façon d&apos;expliquer. Tu peux changer de prof à tout moment.
           </p>
         }
+        aside={<TeamWall />}
       >
-        <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-10">
+        <div className="mb-10">
           <Link href="/tarifs#booking" className="btn-primary text-base group self-start">
             Réserver ma 1ère heure gratuite
             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
           </Link>
-          <AvatarStack size={40} />
         </div>
 
         <nav aria-label="Profs par ville" className="flex flex-wrap items-center gap-2 text-sm">
