@@ -14,14 +14,14 @@ const byName = (name: string): Prof => {
 
 const hasLocalPhoto = (p: Prof) => p.photo.startsWith("/");
 
-/** Trois portraits du hero : une prof par ville et un profil ingénieur. */
+/** Hero : les deux fondateurs en grand, puis Raphaël Soeung en plus petit. */
 export const heroProfs: Prof[] = [
+  byName("Eliott Prat"),
+  byName("Marin Delzoppo"),
   byName("Raphaël Soeung"),
-  byName("Héloïse Bourgoin"),
-  byName("Raphaël Bismuth"),
 ];
 
-/** Profs de la section « Tes futurs profs » (ceux qui ne sont pas déjà dans le hero), fondateurs en premier. */
+/** Profs de la section « Tes futurs profs » (ceux qui ne sont pas déjà dans le hero). */
 export const showcaseProfs: Prof[] = allProfs.filter(
   (p) => hasLocalPhoto(p) && !heroProfs.includes(p)
 );

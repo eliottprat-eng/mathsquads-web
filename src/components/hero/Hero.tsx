@@ -48,11 +48,13 @@ function Portrait({
   prof,
   className,
   sizes,
+  subtitle,
   priority = false,
 }: {
   prof: Prof;
   className: string;
   sizes: string;
+  subtitle?: string;
   priority?: boolean;
 }) {
   return (
@@ -70,9 +72,33 @@ function Portrait({
       <figcaption className="px-1 leading-tight">
         <span className="block font-display font-semibold text-ink text-[0.95rem]">{prof.name}</span>
         <span className="block text-xs text-ink/60 mt-0.5">
-          {shortSchool(prof)} · {prof.city}
+          {subtitle ?? `${shortSchool(prof)} · ${prof.city}`}
         </span>
       </figcaption>
+    </figure>
+  );
+}
+
+/** Carte compacte pour un prof mis en avant à côté des fondateurs. */
+function SmallProf({ prof, note }: { prof: Prof; note: string }) {
+  return (
+    <figure className="relative flex items-center gap-3 rounded-2xl bg-white border border-ink/10 shadow-soft p-3 pr-4">
+      <div className="relative w-[72px] h-[72px] flex-shrink-0 overflow-hidden rounded-xl bg-cream-soft">
+        <Image
+          src={prof.photo}
+          alt={`${prof.name}, prof de maths MathSquads à ${prof.city}`}
+          fill
+          sizes="144px"
+          className="object-cover object-top"
+        />
+      </div>
+      <figcaption className="leading-tight">
+        <span className="block font-display font-semibold text-ink text-[0.92rem]">{prof.name}</span>
+        <span className="block text-xs text-ink/60 mt-0.5">{prof.school}</span>
+      </figcaption>
+      <span className="absolute -top-5 right-3 font-hand text-xl text-coral-dark rotate-[-5deg] pointer-events-none">
+        {note}
+      </span>
     </figure>
   );
 }
@@ -106,7 +132,7 @@ function CorrectedSheet() {
 }
 
 export default function Hero() {
-  const [main, second, third] = heroProfs;
+  const [eliott, marin, raphael] = heroProfs;
 
   return (
     <section className="relative overflow-hidden bg-cream">
@@ -173,14 +199,14 @@ export default function Hero() {
             </motion.div>
 
             {/* Mobile : trois visages en bande (la mosaïque est réservée aux écrans larges) */}
-            <motion.ul {...fadeUp(0.6)} className="md:hidden mt-10 grid grid-cols-3 gap-3">
-              {heroProfs.map((p) => (
+            <motion.ul {...fadeUp(0.6)} className="md:hidden mt-10 grid grid-cols-[1fr_1fr_0.72fr] items-end gap-3">
+              {heroProfs.map((p, i) => (
                 <li key={p.name}>
                   <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-cream-soft">
                     <Image src={p.photo} alt={`${p.name}, prof de maths MathSquads à ${p.city}`} fill sizes="33vw" className="object-cover" />
                   </div>
                   <p className="mt-1.5 text-xs font-semibold text-ink leading-tight">{p.name.split(" ")[0]}</p>
-                  <p className="text-[0.7rem] text-ink/60 leading-tight">{shortSchool(p)}</p>
+                  <p className="text-[0.7rem] text-ink/60 leading-tight">{i < 2 ? "Cofondateur" : "Ingé Mines"}</p>
                 </li>
               ))}
             </motion.ul>
@@ -193,31 +219,44 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
           >
-            <div className="grid grid-cols-[1.15fr_1fr] gap-5 max-w-[540px] mx-auto">
-              <Portrait prof={main} className="aspect-[4/5]" sizes="(min-width:1024px) 290px, 45vw" priority />
-              <div className="flex flex-col gap-5 pt-12">
-                <Portrait prof={second} className="aspect-square" sizes="(min-width:1024px) 250px, 40vw" priority />
-                <Portrait prof={third} className="aspect-square" sizes="(min-width:1024px) 250px, 40vw" />
+            <div className="grid grid-cols-2 gap-5 max-w-[540px] mx-auto items-start">
+              <div className="flex flex-col gap-8">
+                <Portrait
+                  prof={eliott}
+                  subtitle="Cofondateur · emlyon"
+                  className="aspect-[4/5]"
+                  sizes="(min-width:1024px) 260px, 45vw"
+                  priority
+                />
+                <SmallProf prof={raphael} note="notre ingé" />
+              </div>
+              <div className="flex flex-col gap-8 pt-14">
+                <Portrait
+                  prof={marin}
+                  subtitle="Cofondateur · emlyon"
+                  className="aspect-[4/5]"
+                  sizes="(min-width:1024px) 260px, 45vw"
+                  priority
+                />
+                <motion.div
+                  className="self-center"
+                  initial={{ opacity: 0, rotate: -8, y: 12 }}
+                  animate={{ opacity: 1, rotate: 0, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.9, ease: "easeOut" }}
+                >
+                  <CorrectedSheet />
+                </motion.div>
               </div>
             </div>
 
             {/* Annotation manuscrite */}
-            <div className="absolute -top-9 left-6 lg:left-10 flex items-end gap-1 text-coral-dark pointer-events-none">
-              <span className="font-hand text-2xl rotate-[-4deg]">ingénieur Mines × emlyon</span>
+            <div className="absolute -top-10 left-4 lg:left-8 flex items-end gap-1 text-coral-dark pointer-events-none">
+              <span className="font-hand text-2xl rotate-[-4deg]">les deux fondateurs</span>
               <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" className="mb-[-14px]">
                 <path d="M4 4 C 14 6, 22 14, 24 28" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
                 <path d="M18 23 L 24 29 L 29 22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
-
-            <motion.div
-              className="absolute bottom-0 left-2"
-              initial={{ opacity: 0, rotate: -8, y: 12 }}
-              animate={{ opacity: 1, rotate: 0, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.9, ease: "easeOut" }}
-            >
-              <CorrectedSheet />
-            </motion.div>
           </motion.div>
         </div>
       </div>
