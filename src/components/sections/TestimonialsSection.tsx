@@ -14,7 +14,7 @@ const resultIcons: Record<ResultIcon, typeof Trophy> = {
   shield: ShieldCheck,
 };
 
-function TestimonialCard({ t, delay }: { t: Testimonial; delay: number }) {
+export function TestimonialCard({ t, delay }: { t: Testimonial; delay: number }) {
   const ResultIcon = resultIcons[t.resultIcon];
   const textColor = readableAccent(t.color);
   return (

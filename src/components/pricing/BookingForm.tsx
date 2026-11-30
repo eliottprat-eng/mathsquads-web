@@ -47,7 +47,7 @@ export default function BookingForm() {
 
   const inputCls =
     "w-full bg-ink/[0.03] border border-ink/10 rounded-xl px-4 py-3 text-ink placeholder-ink/55 focus:outline-none focus:border-coral/50 focus:bg-white transition-all duration-200 text-sm";
-  const labelCls = "block text-xs font-medium text-ink/70 mb-1.5";
+  const labelCls = "block text-sm font-semibold text-ink/80 mb-1.5";
 
   // Filet de sécurité : si FormSubmit tombe, l'élève envoie sa demande
   // déjà rédigée depuis sa propre messagerie. Aucun lead perdu.
@@ -59,9 +59,7 @@ export default function BookingForm() {
 
   return (
     <div className="relative card overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 h-1 bg-coral" />
-
-      <div className="p-8 sm:p-10">
+      <div className="p-6 sm:p-9">
         <AnimatePresence mode="wait">
           {submitted ? (
             <motion.div

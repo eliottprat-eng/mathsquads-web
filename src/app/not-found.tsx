@@ -1,82 +1,42 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { Home, Users, CreditCard, BookOpen } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const quickLinks = [
-  { icon: Home,       label: "Accueil",        href: "/",              color: "#1B2A44" },
-  { icon: Users,      label: "Nos Profs",       href: "/profs",         color: "#E1613E" },
-  { icon: CreditCard, label: "Nos Tarifs",      href: "/tarifs",        color: "#4F7A5E" },
-  { icon: BookOpen,   label: "Collège & Lycée", href: "/college-lycee", color: "#C99A3E" },
+  { label: "Accueil", href: "/" },
+  { label: "Nos profs", href: "/profs" },
+  { label: "Tarifs", href: "/tarifs" },
+  { label: "Collège & Lycée", href: "/college-lycee" },
+  { label: "CPGE & Post-bac", href: "/cpge-postbac" },
 ];
 
 export default function NotFound() {
   return (
-    <main className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-4 bg-cream">
-      <div className="relative z-10 flex flex-col items-center text-center gap-6 max-w-2xl">
-        {/* 404 */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="font-display font-bold text-coral leading-none"
-          style={{ fontSize: "clamp(5rem, 15vw, 8rem)" }}
-        >
+    <section className="relative min-h-[80vh] flex items-center bg-cream">
+      <div className="max-w-6xl w-full mx-auto px-5 sm:px-8 pt-28 pb-20">
+        <p className="font-hand text-3xl text-coral-dark rotate-[-3deg] mb-2">erreur de calcul…</p>
+        <p className="font-display font-bold text-coral leading-none mb-6" style={{ fontSize: "clamp(5rem, 14vw, 9rem)" }}>
           404
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="flex flex-col gap-2"
-        >
-          <h1 className="font-display font-bold text-3xl text-ink">
-            Cette page n&apos;existe pas.
-          </h1>
-          <p className="text-ink/70 text-lg">
-            Tu cherches peut-être l&apos;une de ces pages ?
-          </p>
-        </motion.div>
-
-        {/* Quick links */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full"
-        >
-          {quickLinks.map((link, i) => (
+        </p>
+        <h1 className="font-display font-bold text-3xl sm:text-5xl text-ink leading-tight mb-4">
+          Cette page n&apos;existe pas.
+        </h1>
+        <p className="text-lg text-ink/70 mb-8">Tu cherches peut-être l&apos;une de ces pages :</p>
+        <nav aria-label="Pages principales" className="flex flex-wrap gap-2 mb-10">
+          {quickLinks.map((link) => (
             <Link
-              key={i}
+              key={link.href}
               href={link.href}
-              className="flex flex-col items-center gap-2 p-4 rounded-xl card hover:shadow-card transition-all duration-200 group"
+              className="px-4 py-2 rounded-full border border-ink/15 bg-white text-ink font-medium hover:border-coral hover:text-coral-deep transition-colors"
             >
-              <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center"
-                style={{ background: `${link.color}14`, border: `1px solid ${link.color}28` }}
-              >
-                <link.icon size={18} style={{ color: link.color }} />
-              </div>
-              <span className="text-sm text-ink/70 font-medium group-hover:text-ink transition-colors">
-                {link.label}
-              </span>
+              {link.label}
             </Link>
           ))}
-        </motion.div>
-
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          <Link href="/" className="btn-primary">
-            Retour à l&apos;accueil
-          </Link>
-        </motion.div>
+        </nav>
+        <Link href="/tarifs#booking" className="btn-primary group">
+          Réserver ma 1ère heure gratuite
+          <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+        </Link>
       </div>
-    </main>
+    </section>
   );
 }

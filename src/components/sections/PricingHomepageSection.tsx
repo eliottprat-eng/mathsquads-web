@@ -1,49 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { MapPin, Video, ArrowRight, Gift } from "lucide-react";
+import { ArrowRight, Gift } from "lucide-react";
+import PricingCard from "@/components/pricing/PricingCard";
+import { pricing } from "@/lib/pricing";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-
-const pricingCards = [
-  {
-    title: "Présentiel",
-    place: "Lyon & Lille",
-    online: false,
-    color: "#1B2A44",
-    featured: false,
-    prices: [
-      { level: "Collège", price: "20€/h" },
-      { level: "Lycée", price: "25€/h" },
-      { level: "CPGE / Post-bac", price: "30€/h" },
-    ],
-  },
-  {
-    title: "Présentiel",
-    place: "Paris",
-    online: false,
-    color: "#4F7A5E",
-    featured: false,
-    prices: [
-      { level: "Collège", price: "25€/h" },
-      { level: "Lycée", price: "30€/h" },
-      { level: "CPGE / Post-bac", price: "35€/h" },
-    ],
-  },
-  {
-    title: "En visio",
-    place: "Partout en France",
-    online: true,
-    color: "#E1613E",
-    featured: true,
-    prices: [
-      { level: "Collège", price: "20€/h" },
-      { level: "Lycée", price: "20€/h" },
-      { level: "CPGE / Post-bac", price: "25€/h" },
-    ],
-  },
-];
 
 export default function PricingHomepageSection() {
   return (
@@ -60,44 +22,9 @@ export default function PricingHomepageSection() {
         </ScrollReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
-          {pricingCards.map((card, i) => (
-            <ScrollReveal key={i} delay={i * 0.1} direction="up">
-              <motion.div
-                className={`relative card p-7 flex flex-col gap-5 h-full ${
-                  card.featured ? "ring-2 ring-coral/30" : ""
-                }`}
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.25 }}
-              >
-                {card.featured && (
-                  <span className="absolute -top-3 right-6 px-3 py-1 rounded-full bg-coral-dark text-white text-xs font-semibold">
-                    Le plus choisi
-                  </span>
-                )}
-                <div>
-                  <p className="inline-flex items-center gap-1.5 text-sm text-ink/70 mb-1">
-                    {card.online ? (
-                      <Video size={14} className="text-coral" aria-hidden="true" />
-                    ) : (
-                      <MapPin size={14} className="text-coral" aria-hidden="true" />
-                    )}
-                    {card.place}
-                  </p>
-                  <h3 className="font-display font-bold text-2xl text-ink">{card.title}</h3>
-                </div>
-
-                <div className="flex flex-col gap-2 flex-1">
-                  {card.prices.map((p, j) => (
-                    <div
-                      key={j}
-                      className="flex items-center justify-between py-2.5 border-b border-ink/8 last:border-0"
-                    >
-                      <span className="text-ink/70 text-sm">{p.level}</span>
-                      <span className="font-display font-bold text-lg text-ink">{p.price}</span>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
+          {pricing.map((formula, i) => (
+            <ScrollReveal key={formula.place} delay={i * 0.1} direction="up">
+              <PricingCard formula={formula} showDetails={false} showCta={false} />
             </ScrollReveal>
           ))}
         </div>

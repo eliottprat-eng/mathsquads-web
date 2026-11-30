@@ -1,10 +1,10 @@
 // Contenu des pages locales /cours-maths-paris et /cours-maths-lille, rendues par
 // src/components/city/CityPage.tsx. Les profs viennent de src/lib/profs.ts.
 //
-// ⚠️ Les prix ci-dessous doivent rester synchronisés avec la grille de
-// src/app/tarifs/page.tsx (même liste que dans src/app/tarifs/layout.tsx).
+// Les prix viennent de src/lib/pricing.ts (source unique).
 
 import type { Faq } from "@/lib/faqs";
+import { pricingByPlace } from "@/lib/pricing";
 
 export interface PriceTier {
   level: string;
@@ -35,11 +35,7 @@ export interface CityPageData {
   faqs: Faq[];
 }
 
-const onlineTiers: PriceTier[] = [
-  { level: "Collège", price: 20 },
-  { level: "Lycée", price: 20 },
-  { level: "CPGE / Post-bac", price: 25 },
-];
+const onlineTiers: PriceTier[] = pricingByPlace("Partout en France").tiers;
 
 export const parisPage: CityPageData = {
   path: "/cours-maths-paris",
@@ -101,11 +97,7 @@ export const parisPage: CityPageData = {
       text: "MPSI, PCSI, ECG, entraînement aux colles et aux concours.",
     },
   ],
-  onsiteTiers: [
-    { level: "Collège", price: 25 },
-    { level: "Lycée", price: 30 },
-    { level: "CPGE / Post-bac", price: 35 },
-  ],
+  onsiteTiers: pricingByPlace("Paris").tiers,
   onlineTiers,
   faqHeading: "Questions fréquentes : cours de maths à Paris",
   faqs: [
@@ -200,11 +192,7 @@ export const lillePage: CityPageData = {
       text: "MPSI, PCSI, ECG, entraînement aux colles et aux concours.",
     },
   ],
-  onsiteTiers: [
-    { level: "Collège", price: 20 },
-    { level: "Lycée", price: 25 },
-    { level: "CPGE / Post-bac", price: 30 },
-  ],
+  onsiteTiers: pricingByPlace("Lyon & Lille").tiers,
   onlineTiers,
   faqHeading: "Questions fréquentes : cours de maths à Lille",
   faqs: [

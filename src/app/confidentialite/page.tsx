@@ -55,26 +55,27 @@ const sections = [
 export default function ConfidentialitePage() {
   return (
     <>
-      <section className="relative pt-32 pb-12 overflow-hidden bg-cream">
-        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display font-bold text-4xl sm:text-5xl text-ink mb-4">
+      <section className="relative pt-28 lg:pt-36 pb-12 overflow-hidden bg-cream">
+        <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+          <p className="text-sm font-semibold text-coral-deep mb-5">Informations légales</p>
+          <h1 className="font-display font-bold text-4xl sm:text-5xl text-ink leading-tight mb-4 max-w-3xl">
             Politique de confidentialité
           </h1>
-          <p className="text-ink/70 text-lg">
+          <p className="text-ink/60">
             Dernière mise à jour : <time dateTime="2026-07-14">14 juillet 2026</time>
           </p>
         </div>
       </section>
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 pb-20"><div className="max-w-3xl">
         {sections.map((s) => (
           <section key={s.title} className="mb-10">
-            <h2 className="font-display font-bold text-2xl text-ink mb-4">{s.title}</h2>
+            <h2 className="font-display font-bold text-xl sm:text-2xl text-ink mb-3">{s.title}</h2>
             {s.body.map((p, i) => (
-              <p key={i} className="text-ink/70 leading-relaxed mb-3">{p}</p>
+              <p key={i} className="text-ink/75 leading-relaxed mb-3">{p}</p>
             ))}
           </section>
         ))}
-      </div>
+      </div></div>
     </>
   );
 }

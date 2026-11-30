@@ -1,9 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Star, BookOpen, GraduationCap, Quote, MapPin, Languages } from "lucide-react";
 import Image from "next/image";
-import { readableAccent } from "@/lib/palette";
 import { schoolLogos, type SchoolKey } from "@/lib/profs";
 
 interface ProfCardProps {
@@ -20,17 +15,19 @@ interface ProfCardProps {
   avatar: string;
   photo?: string;
   color?: string;
+  /** Accepté pour compatibilité avec les anciens appels, plus utilisé. */
   delay?: number;
   city: string;
 }
 
+// Fiche prof : grand portrait, puis ce qu'un parent veut savoir (école,
+// expérience, façon d'enseigner). Seuls les chiffres réels sont affichés.
 export default function ProfCard({
   name,
   school,
   logos = [],
   role,
   coursesCount,
-  rating,
   satisfaction,
   highlights,
   badge,
@@ -38,131 +35,63 @@ export default function ProfCard({
   avatar,
   photo,
   color = "#E1613E",
-  delay = 0,
   city,
 }: ProfCardProps) {
-  // Couleur d'origine pour les aplats et les icônes, variante lisible pour le texte.
-  const textColor = readableAccent(color);
+  const facts: string[] = [];
+  if (coursesCount > 0) facts.push(`${coursesCount} cours donnés`);
+  else facts.push("Nouveau prof");
+  if (satisfaction) facts.push(`${satisfaction.replace("%", " %")} de satisfaction`);
+  (highlights ?? []).forEach((h) => facts.push(`${h.value}, ${h.label}`));
 
-  // Tuiles de stats : on n'affiche que des chiffres réels, puis les points forts.
-  const tiles: { icon: React.ReactNode; value: string | number; label: string }[] = [];
-  if (coursesCount > 0)
-    tiles.push({ icon: <BookOpen size={14} style={{ color }} className="flex-shrink-0" />, value: coursesCount, label: "cours donnés" });
-  if (satisfaction)
-    tiles.push({ icon: <Star size={14} className="text-gold flex-shrink-0" />, value: satisfaction, label: "satisfaction" });
-  (highlights ?? []).forEach((h, i) =>
-    tiles.push({
-      icon:
-        i === 0 ? (
-          <GraduationCap size={14} style={{ color }} className="flex-shrink-0" />
-        ) : (
-          <Languages size={14} className="text-gold flex-shrink-0" />
-        ),
-      value: h.value,
-      label: h.label,
-    })
-  );
+  const isFounder = /fondat/i.test(role);
 
   return (
-    <motion.div
-      className="relative card overflow-hidden cursor-default"
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -4 }}
-    >
-      {/* Top bar */}
-      <div className="absolute top-0 left-0 right-0 h-1" style={{ background: color }} />
-
-      <div className="relative z-10 p-5 sm:p-7">
-        {/* Header */}
-        <div className="flex items-start justify-between mb-6">
-          <div className="flex items-center gap-4">
-            {/* Avatar */}
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl relative overflow-hidden flex-shrink-0 shadow-soft">
-              {photo ? (
-                <Image
-                  src={photo}
-                  alt={`${name}, prof de maths MathSquads, ${school}`}
-                  fill
-                  className="object-cover object-top"
-                  // La vignette fait ~103px (w-24 avec html à 107 %). On demande plus large
-                  // pour rester net sur écrans Retina, et une qualité plus haute que 75.
-                  sizes="160px"
-                  quality={90}
-                />
-              ) : (
-                <div
-                  className="w-full h-full flex items-center justify-center font-display font-bold text-3xl text-white"
-                  style={{ background: color }}
-                >
-                  {avatar}
-                </div>
-              )}
-            </div>
-
-            <div>
-              <h3 className="font-display font-bold text-xl text-ink">{name}</h3>
-              <div className="flex items-center gap-1.5 mt-1">
-                <GraduationCap size={13} className="text-ink/70" />
-                <span className="text-sm text-ink/70">{school}</span>
-              </div>
-              <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                <div
-                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold"
-                  style={{ background: `${color}14`, color: textColor }}
-                >
-                  {role}
-                </div>
-                {badge && (
-                  <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-ink text-cream">
-                    {badge}
-                  </div>
-                )}
-              </div>
-            </div>
+    <article className="card p-4 sm:p-5 flex flex-col sm:flex-row gap-5 h-full">
+      <div className="relative w-full sm:w-40 aspect-[4/3] sm:aspect-[4/5] flex-shrink-0 overflow-hidden rounded-2xl bg-cream-soft">
+        {photo ? (
+          <Image
+            src={photo}
+            alt={`${name}, prof de maths MathSquads à ${city}, ${school}`}
+            fill
+            sizes="(min-width:640px) 180px, 90vw"
+            className="object-cover object-[center_25%]"
+          />
+        ) : (
+          <div
+            className="w-full h-full flex items-center justify-center font-display font-bold text-4xl text-white"
+            style={{ background: color }}
+          >
+            {avatar}
           </div>
+        )}
+      </div>
 
-          {/* City badge (masqué sur mobile : les fiches sont déjà groupées par ville) */}
-          <div className="hidden sm:flex flex-col items-end gap-1.5">
-            <div className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-ink/5 text-xs text-ink/70">
-              <MapPin size={11} />
-              {city}
-            </div>
-            {rating !== undefined ? (
-              <div className="flex items-center gap-1">
-                <Star size={12} className="text-gold fill-gold" />
-                <span className="text-sm font-bold text-ink/70">{rating}.0</span>
-              </div>
-            ) : coursesCount === 0 ? (
-              <div className="text-xs font-semibold text-coral-dark">Nouveau</div>
-            ) : null}
-          </div>
+      <div className="flex flex-col flex-1 min-w-0">
+        <div className="flex flex-wrap items-center gap-2 mb-1">
+          <h3 className="font-display font-bold text-xl text-ink">{name}</h3>
+          {isFounder && (
+            <span className="px-2 py-0.5 rounded-full bg-coral-50 text-coral-deep text-xs font-semibold">
+              Cofondateur
+            </span>
+          )}
+          {badge && (
+            <span className="px-2 py-0.5 rounded-full bg-ink text-cream text-xs font-semibold">{badge}</span>
+          )}
         </div>
+        <p className="text-sm text-ink/70 mb-3">
+          {school} · {city}
+        </p>
 
-        {/* Stats row : vrais compteurs d'abord, complétés par les points forts du prof */}
-        <div className="grid grid-cols-2 gap-3 mb-5">
-          {tiles.slice(0, 2).map((t, i) => (
-            <div key={i} className="flex items-center gap-2 rounded-xl p-3 bg-ink/[0.03]">
-              {t.icon}
-              <div>
-                <div className="font-bold text-ink text-sm">{t.value}</div>
-                <div className="text-xs text-ink/70">{t.label}</div>
-              </div>
-            </div>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-coral-deep mb-4">
+          {facts.slice(0, 3).map((f) => (
+            <li key={f}>{f}</li>
           ))}
-        </div>
+        </ul>
 
-        {/* Bio */}
-        <div className="relative">
-          <Quote size={16} className="text-ink/20 mb-2" />
-          <p className="text-sm text-ink/70 leading-relaxed">{bio}</p>
-        </div>
+        <p className="text-[0.95rem] text-ink/75 leading-relaxed flex-1">{bio}</p>
 
-        {/* Logos des écoles */}
         {logos.length > 0 && (
-          <div className="mt-5 pt-4 border-t border-ink/10 flex items-center gap-5">
+          <div className="mt-4 pt-4 border-t border-ink/10 flex items-center gap-5">
             {logos.map((key) => {
               const logo = schoolLogos[key];
               return (
@@ -171,7 +100,7 @@ export default function ProfCard({
                   key={key}
                   src={logo.src}
                   alt={logo.alt}
-                  className="h-10 w-auto max-w-[150px] object-contain"
+                  className="h-8 w-auto max-w-[130px] object-contain"
                   loading="lazy"
                 />
               );
@@ -179,6 +108,6 @@ export default function ProfCard({
           </div>
         )}
       </div>
-    </motion.div>
+    </article>
   );
 }

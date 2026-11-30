@@ -3,6 +3,11 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import CTASection from "@/components/sections/CTASection";
+import FAQSection from "@/components/sections/FAQSection";
+import ProfMosaic from "@/components/profs/ProfMosaic";
+import PageHero from "@/components/ui/PageHero";
+import HandUnderline from "@/components/ui/HandUnderline";
+import { profsByName } from "@/lib/featured-profs";
 import { lyonFaqs } from "@/lib/faqs";
 import { breadcrumbSchema, courseSchema, faqSchema, webPageSchema } from "@/lib/structured-data";
 
@@ -55,38 +60,47 @@ export default function CoursMathsLyonPage() {
         ]}
       />
 
-      {/* ── Hero ── */}
-      <section className="relative min-h-[50vh] flex items-center pt-32 pb-16 overflow-hidden bg-cream">
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="section-tag mb-6">Cours de maths à Lyon</div>
-          <h1 className="font-display font-bold text-5xl sm:text-6xl text-ink leading-tight mb-6">
-            Cours de maths <span className="text-coral">en ligne à Lyon</span>
-          </h1>
-          <p className="text-xl text-ink/70 max-w-2xl mx-auto mb-4">
-            Progressez en maths avec des profs issus des grandes écoles d&apos;ingénieurs et de commerce, en visio
-            depuis chez vous à Lyon ou en présentiel. Du collège à la prépa, dès 20€/h.
+      <PageHero
+        eyebrow="Cours de maths à Lyon"
+        title={
+          <>
+            Cours de maths <HandUnderline after=".">en ligne à Lyon</HandUnderline>
+          </>
+        }
+        lead={
+          <p>
+            Progressez en maths avec des profs issus des grandes écoles d&apos;ingénieurs et de commerce, en
+            visio depuis chez vous à Lyon ou en présentiel. Du collège à la prépa, dès 20&nbsp;€/h.
           </p>
-          <p className="text-sm text-ink/70 mb-10">
-            Mis à jour le <time dateTime={DATE_MODIFIED}>{DATE_MODIFIED_DISPLAY}</time>
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-3">
-            <Link href="/tarifs#booking" className="btn-primary text-base group">
-              Réserver ma 1ère heure gratuite
-              <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-            </Link>
-            <Link href="/profs" className="btn-secondary text-base">
-              Découvrir nos profs lyonnais
-            </Link>
-          </div>
+        }
+        aside={
+          <ProfMosaic
+            profs={profsByName("Eliott Prat", "Marin Delzoppo", "Raphaël Soeung", "Elisa Sergers")}
+            note="tes profs à Lyon"
+          />
+        }
+      >
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mb-6">
+          <Link href="/tarifs#booking" className="btn-primary text-base group">
+            Réserver ma 1ère heure gratuite
+            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+          </Link>
+          <Link href="/profs#lyon" className="btn-secondary text-base">
+            Découvrir nos profs lyonnais
+          </Link>
         </div>
-      </section>
+        <p className="text-sm text-ink/60">
+          Mis à jour le <time dateTime={DATE_MODIFIED}>{DATE_MODIFIED_DISPLAY}</time>
+        </p>
+      </PageHero>
 
       {/* ── Contenu ── */}
-      <article className="relative py-16">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-12 text-ink/70 leading-relaxed">
+      <div className="relative py-16 bg-cream">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-[1fr_300px] gap-12 items-start">
+        <article className="flex flex-col gap-12 text-ink/75 leading-relaxed max-w-3xl">
 
           <section>
-            <h2 className="font-display font-bold text-3xl text-ink mb-4">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-ink mb-4">
               Pourquoi choisir des cours de maths en ligne à Lyon ?
             </h2>
             <p className="mb-4">
@@ -107,7 +121,7 @@ export default function CoursMathsLyonPage() {
           </section>
 
           <section>
-            <h2 className="font-display font-bold text-3xl text-ink mb-4">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-ink mb-4">
               Du collège à la prépa : tous les niveaux couverts
             </h2>
             <p className="mb-4">
@@ -116,14 +130,14 @@ export default function CoursMathsLyonPage() {
             </p>
             <ul className="flex flex-col gap-3">
               <li className="flex gap-3">
-                <Check size={20} className="text-coral flex-shrink-0 mt-1" />
+                <Check size={18} className="text-sage flex-shrink-0 mt-1" aria-hidden="true" />
                 <span>
                   <strong className="text-ink">Collège (6ème à 3ème)</strong> : consolidation
                   des bases, calcul, géométrie, préparation au Brevet.
                 </span>
               </li>
               <li className="flex gap-3">
-                <Check size={20} className="text-coral flex-shrink-0 mt-1" />
+                <Check size={18} className="text-sage flex-shrink-0 mt-1" aria-hidden="true" />
                 <span>
                   <strong className="text-ink">Lycée (Seconde à Terminale)</strong> :
                   spécialité maths, option maths expertes et complémentaires, préparation au Bac
@@ -131,7 +145,7 @@ export default function CoursMathsLyonPage() {
                 </span>
               </li>
               <li className="flex gap-3">
-                <Check size={20} className="text-coral flex-shrink-0 mt-1" />
+                <Check size={18} className="text-sage flex-shrink-0 mt-1" aria-hidden="true" />
                 <span>
                   <strong className="text-ink">Prépa CPGE &amp; post-bac</strong> : MPSI, PCSI,
                   ECG, prépa au concours, méthode et entraînement aux colles.
@@ -153,7 +167,7 @@ export default function CoursMathsLyonPage() {
           </section>
 
           <section>
-            <h2 className="font-display font-bold text-3xl text-ink mb-4">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-ink mb-4">
               Des profs issus des grandes écoles, dont emlyon à Lyon
             </h2>
             <p className="mb-4">
@@ -173,7 +187,7 @@ export default function CoursMathsLyonPage() {
           </section>
 
           <section>
-            <h2 className="font-display font-bold text-3xl text-ink mb-4">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-ink mb-4">
               Comment se déroule un cours en visio depuis Lyon ?
             </h2>
             <p className="mb-4">
@@ -192,7 +206,7 @@ export default function CoursMathsLyonPage() {
           </section>
 
           <section>
-            <h2 className="font-display font-bold text-3xl text-ink mb-4">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-ink mb-4">
               Un accompagnement pour tous les lycées lyonnais
             </h2>
             <p>
@@ -206,7 +220,7 @@ export default function CoursMathsLyonPage() {
           </section>
 
           <section>
-            <h2 className="font-display font-bold text-3xl text-ink mb-4">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-ink mb-4">
               Des tarifs clairs, à partir de 20€/h
             </h2>
             <p>
@@ -220,30 +234,26 @@ export default function CoursMathsLyonPage() {
               et réservez votre première séance gratuite en quelques clics.
             </p>
           </section>
-        </div>
-      </article>
+        </article>
 
-      {/* ── FAQ locale ── */}
-      <section className="relative py-16 bg-cream-soft">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-ink text-center mb-10">
-            Questions fréquentes : cours de maths à Lyon
-          </h2>
-          <div className="flex flex-col gap-3">
-            {lyonFaqs.map((faq) => (
-              <details
-                key={faq.q}
-                className="group rounded-xl border border-ink/8 bg-white px-5 py-4 open:border-coral/30 open:bg-coral/5"
-              >
-                <summary className="cursor-pointer list-none text-sm font-semibold text-ink/80 group-open:text-ink">
-                  {faq.q}
-                </summary>
-                <p className="mt-3 text-sm text-ink/70 leading-relaxed">{faq.a}</p>
-              </details>
-            ))}
-          </div>
+        <aside className="lg:sticky lg:top-28 card p-6">
+          <p className="font-hand text-2xl text-coral-dark leading-none mb-2">en bref</p>
+          <p className="font-display font-bold text-xl text-ink mb-4">Cours de maths à Lyon</p>
+          <ul className="flex flex-col gap-2 text-sm text-ink/80 mb-6">
+            <li className="flex gap-2"><Check size={16} className="text-sage mt-0.5 flex-shrink-0" aria-hidden="true" />Dès 20&nbsp;€/h, sans abonnement</li>
+            <li className="flex gap-2"><Check size={16} className="text-sage mt-0.5 flex-shrink-0" aria-hidden="true" />1ère heure offerte</li>
+            <li className="flex gap-2"><Check size={16} className="text-sage mt-0.5 flex-shrink-0" aria-hidden="true" />Visio ou présentiel à Lyon</li>
+            <li className="flex gap-2"><Check size={16} className="text-sage mt-0.5 flex-shrink-0" aria-hidden="true" />Du collège à la prépa</li>
+          </ul>
+          <Link href="/tarifs#booking" className="btn-primary w-full text-sm group">
+            Réserver ma 1ère heure
+            <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+          </Link>
+        </aside>
         </div>
-      </section>
+      </div>
+
+      <FAQSection faqs={lyonFaqs} title="Questions fréquentes : cours de maths à Lyon." bg="bg-cream-soft" />
 
       <CTASection />
     </>

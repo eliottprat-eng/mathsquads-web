@@ -64,7 +64,7 @@ p, li, blockquote {
   .btn-primary {
     /* Fond corail foncé (#C24A2A) et non corail clair : le blanc sur corail
        clair tombe à 3,5:1, sous le seuil WCAG AA de 4,5:1 pour du texte. */
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-white bg-coral-dark transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-white bg-coral-dark transition-all duration-300 whitespace-nowrap;
     box-shadow: 0 4px 16px rgba(194, 74, 42, 0.26);
   }
   .btn-primary:hover {
@@ -73,7 +73,7 @@ p, li, blockquote {
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-ink transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-ink transition-all duration-300 whitespace-nowrap;
     border: 1px solid rgba(27, 42, 68, 0.28);
   }
   .btn-secondary:hover {

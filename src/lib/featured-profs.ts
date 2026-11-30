@@ -44,3 +44,6 @@ export const shortName = (p: Prof) => {
 
 /** École affichée en légende : sans « business school ». */
 export const shortSchool = (p: Prof) => p.school.replace(/ business school/i, "");
+
+/** Profs par nom, pour les mosaïques des pages intérieures. */
+export const profsByName = (...names: string[]): Prof[] => names.map(byName);

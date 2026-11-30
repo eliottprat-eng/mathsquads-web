@@ -1,19 +1,31 @@
 import { Plus } from "lucide-react";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { homeFaqs as faqs } from "@/lib/faqs";
+import { homeFaqs, type Faq } from "@/lib/faqs";
 import { site } from "@/lib/site";
 
 // Accordéon natif <details> : les réponses sont dans le HTML dès le premier
 // rendu. L'ancienne version (AnimatePresence) ne montait la réponse qu'au clic,
 // donc Google et les moteurs IA ne voyaient que les questions.
-export default function FAQSection() {
+export default function FAQSection({
+  faqs = homeFaqs,
+  title = "Questions fréquentes.",
+  bg = "bg-cream",
+}: {
+  faqs?: Faq[];
+  title?: string;
+  bg?: string;
+}) {
   return (
-    <section id="faq" className="relative py-24 bg-cream">
+    <section id="faq" className={`relative py-24 ${bg}`}>
       <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-16">
         <div className="lg:sticky lg:top-28 self-start">
           <SectionLabel label="FAQ" />
-          <h2 className="font-display font-bold text-3xl sm:text-5xl text-ink leading-tight mb-5">
-            Questions fréquentes.
+          <h2
+            className={`font-display font-bold text-3xl text-ink leading-tight mb-5 ${
+              title.length > 30 ? "sm:text-4xl" : "sm:text-5xl"
+            }`}
+          >
+            {title}
           </h2>
           <p className="text-ink/70 leading-relaxed">
             Une autre question ? Appelle-nous au{" "}

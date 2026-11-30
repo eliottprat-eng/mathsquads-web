@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, MapPin, Video } from "lucide-react";
 import AvatarStack from "@/components/ui/AvatarStack";
+import HandUnderline from "@/components/ui/HandUnderline";
 import { stats } from "@/lib/stats";
 import { heroProfs, shortSchool } from "@/lib/featured-profs";
 import type { Prof } from "@/lib/profs";
@@ -20,29 +21,6 @@ const proof = [
   `${stats.satisfactionMoyenne} % d'élèves satisfaits`,
   `dès ${stats.prixDepart}\u00a0€/h`,
 ];
-
-/** Trait manuscrit sous un mot, dessiné à la main plutôt qu'un soulignement CSS. */
-function HandUnderline() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 300 20"
-      preserveAspectRatio="none"
-      className="absolute left-0 -bottom-2 w-full h-[0.32em] text-coral"
-    >
-      <motion.path
-        d="M4 14 C 60 6, 120 4, 180 8 S 270 14, 296 6"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="6"
-        strokeLinecap="round"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 0.9, delay: 0.7, ease: "easeInOut" }}
-      />
-    </svg>
-  );
-}
 
 function Portrait({
   prof,
@@ -155,11 +133,7 @@ export default function Hero() {
               style={{ fontSize: "clamp(2.6rem, 5.2vw, 4.6rem)" }}
             >
               Des profs de maths qui sont{" "}
-              <span className="relative inline-block whitespace-nowrap">
-                passés par là
-                <HandUnderline />
-              </span>
-              .
+              <HandUnderline delay={0.7} after=".">passés par là</HandUnderline>
             </motion.h1>
 
             <motion.p {...fadeUp(0.25)} className="text-lg sm:text-xl text-ink/75 leading-relaxed mb-8">
