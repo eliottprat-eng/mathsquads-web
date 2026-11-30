@@ -42,7 +42,7 @@ export default function ProfsPage() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="section-tag mb-6">Notre équipe</div>
-            <h1 className="font-display font-bold text-5xl sm:text-6xl text-ink leading-tight mb-6">
+            <h1 className="font-display font-bold text-4xl sm:text-6xl text-ink leading-tight mb-6">
               Des profs issus des <span className="text-coral">Grandes Écoles</span> d&apos;ingénieurs et de commerce
             </h1>
             <p className="text-xl text-ink/70 max-w-2xl mx-auto">
@@ -55,17 +55,17 @@ export default function ProfsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-wrap justify-center gap-6 mt-10"
+            className="grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-3 sm:gap-6 mt-10"
           >
             {[
               { icon: Users, label: `${stats.profsCount} profs`, sub: "Sélectionnés un par un" },
               { icon: GraduationCap, label: "Ingé & Commerce", sub: "Grandes écoles de France" },
               { icon: MapPin, label: "3 villes", sub: "Lyon · Lille · Paris" },
-              { icon: Star, label: "5/5", sub: "Note moyenne" },
+              { icon: Star, label: `${stats.satisfactionMoyenne} %`, sub: "d'élèves satisfaits" },
             ].map((item, i) => (
               <div
                 key={i}
-                className="flex items-center gap-3 bg-white px-5 py-3 rounded-full shadow-soft"
+                className="flex items-center gap-3 bg-white px-4 sm:px-5 py-3 rounded-2xl sm:rounded-full shadow-soft"
               >
                 <item.icon size={16} className="text-coral" />
                 <div className="text-left">

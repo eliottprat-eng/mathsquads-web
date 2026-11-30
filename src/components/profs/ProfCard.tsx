@@ -75,12 +75,12 @@ export default function ProfCard({
       {/* Top bar */}
       <div className="absolute top-0 left-0 right-0 h-1" style={{ background: color }} />
 
-      <div className="relative z-10 p-7">
+      <div className="relative z-10 p-5 sm:p-7">
         {/* Header */}
         <div className="flex items-start justify-between mb-6">
           <div className="flex items-center gap-4">
             {/* Avatar */}
-            <div className="w-24 h-24 rounded-2xl relative overflow-hidden flex-shrink-0 shadow-soft">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl relative overflow-hidden flex-shrink-0 shadow-soft">
               {photo ? (
                 <Image
                   src={photo}
@@ -124,8 +124,8 @@ export default function ProfCard({
             </div>
           </div>
 
-          {/* City badge */}
-          <div className="flex flex-col items-end gap-1.5">
+          {/* City badge (masqué sur mobile : les fiches sont déjà groupées par ville) */}
+          <div className="hidden sm:flex flex-col items-end gap-1.5">
             <div className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-ink/5 text-xs text-ink/70">
               <MapPin size={11} />
               {city}

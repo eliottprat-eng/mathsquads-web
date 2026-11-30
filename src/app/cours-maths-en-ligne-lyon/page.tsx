@@ -63,7 +63,7 @@ export default function CoursMathsLyonPage() {
             Cours de maths <span className="text-coral">en ligne à Lyon</span>
           </h1>
           <p className="text-xl text-ink/70 max-w-2xl mx-auto mb-4">
-            Progressez en maths avec des profs issus des meilleures grandes écoles, en visio
+            Progressez en maths avec des profs issus des grandes écoles d&apos;ingénieurs et de commerce, en visio
             depuis chez vous à Lyon ou en présentiel. Du collège à la prépa, dès 20€/h.
           </p>
           <p className="text-sm text-ink/70 mb-10">

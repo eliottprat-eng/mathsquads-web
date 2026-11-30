@@ -18,7 +18,7 @@ export const lyonFaqs: Faq[] = [
   },
   {
     q: "Qui sont les profs de maths qui interviennent à Lyon ?",
-    a: "Nos profs sont issus des meilleures grandes écoles françaises, dont emlyon business school, basée à Lyon. Ils maîtrisent le programme et savent expliquer les maths simplement, avec une vraie exigence pédagogique.",
+    a: "Nos profs sont issus des grandes écoles d'ingénieurs et de commerce françaises, dont emlyon business school, basée à Lyon, et Mines Saint-Étienne. Ils maîtrisent le programme et savent expliquer les maths simplement, avec une vraie exigence pédagogique.",
   },
   {
     q: "Combien coûtent les cours de maths en ligne à Lyon ?",

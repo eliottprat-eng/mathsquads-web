@@ -22,7 +22,7 @@ const benefits = [
   {
     icon: Users,
     title: "Communauté de qualité",
-    desc: "Rejoins une équipe de profs passionnés issus des meilleures écoles.",
+    desc: "Rejoins une équipe de profs passionnés issus des grandes écoles d'ingénieurs et de commerce.",
     color: "#4F7A5E",
   },
   {

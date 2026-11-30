@@ -7,7 +7,8 @@ export const SITE_URL = "https://www.mathsquads.com";
 export const site = {
   name: "MathSquads",
   url: SITE_URL,
-  logo: `${SITE_URL}/images/logo-emlyon.svg`,
+  // Logo MathSquads (et non celui d'emlyon, qui était déclaré ici par erreur).
+  logo: `${SITE_URL}/images/logo-mathsquads.png`,
   email: "lamathsquad@gmail.com",
   // Numéro déclaré dans les données structurées, sur demande explicite (14/08/2026).
   // Il diffère volontairement de `phoneDisplay` affiché dans l'UI : ne pas

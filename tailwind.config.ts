@@ -44,6 +44,7 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-sans)", ...defaultTheme.fontFamily.sans],
         display: ["var(--font-display)", ...defaultTheme.fontFamily.sans],
+        hand: ["var(--font-hand)", "cursive"],
       },
       boxShadow: {
         soft: "0 2px 10px rgba(27, 42, 68, 0.06)",

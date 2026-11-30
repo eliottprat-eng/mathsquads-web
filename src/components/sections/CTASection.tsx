@@ -1,14 +1,14 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import { ArrowRight, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import AvatarStack from "@/components/ui/AvatarStack";
 import { stats } from "@/lib/stats";
 
 const socialProofItems = [
   `${stats.coursDonnesTexte}+ cours donnés`,
-  "100% satisfaits",
+  `${stats.satisfactionMoyenne} % satisfaits`,
   `${stats.profsCount} profs des grandes écoles`,
 ];
 
@@ -18,41 +18,12 @@ export default function CTASection() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="relative rounded-3xl overflow-hidden bg-coral-dark">
-            {/* Floating symbols */}
-            {["∑", "π", "√", "∫"].map((s, i) => (
-              <motion.div
-                key={i}
-                className="absolute text-white/10 font-display font-bold select-none pointer-events-none"
-                style={{
-                  fontSize: 60,
-                  top: `${[10, 60, 20, 70][i]}%`,
-                  left: `${[5, 15, 80, 88][i]}%`,
-                }}
-                animate={{ y: [0, -12, 0], rotate: [0, 5, 0] }}
-                transition={{ duration: 5 + i, repeat: Infinity, delay: i * 0.8 }}
-              >
-                {s}
-              </motion.div>
-            ))}
-
             <div className="relative z-10 text-center py-16 px-8">
-              {/* Social proof band */}
-              <motion.div
-                className="inline-flex flex-wrap items-center justify-center gap-3 mb-8 px-5 py-2.5 rounded-full bg-ink/20 border border-white/25"
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-              >
-                <Users size={14} className="text-white" />
-                {socialProofItems.map((item, i) => (
-                  <span key={i} className="flex items-center gap-3 text-white text-xs font-semibold">
-                    {item}
-                    {i < socialProofItems.length - 1 && (
-                      <span className="text-white/60">·</span>
-                    )}
-                  </span>
-                ))}
-              </motion.div>
+              {/* Visages + chiffres (lib/stats) */}
+              <div className="flex flex-col items-center gap-3 mb-8">
+                <AvatarStack size={44} ring="ring-coral-dark" />
+                <p className="text-white/90 text-sm font-medium">{socialProofItems.join(" · ")}</p>
+              </div>
 
               <h2 className="font-display font-bold text-4xl sm:text-5xl text-white leading-tight mb-4">
                 Commence maintenant.
@@ -60,7 +31,7 @@ export default function CTASection() {
                 <span className="text-white/85">La 1ère heure est gratuite.</span>
               </h2>
               <p className="text-white text-lg mb-10 max-w-lg mx-auto">
-                Zéro risque. Si ton premier cours ne te satisfait pas à 100%, on te rembourse sans poser de questions.
+                Si ton premier cours ne te convient pas, tu ne paies rien et tu n&apos;as aucune obligation de continuer.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-5">

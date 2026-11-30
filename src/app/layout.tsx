@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Inter, Poppins } from "next/font/google";
+import { Caveat, Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -19,6 +19,15 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   variable: "--font-display",
+  display: "swap",
+});
+
+// Écriture manuscrite, réservée aux annotations (notes de prof, numéros d'étapes) :
+// jamais pour du texte courant ni des titres.
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["500", "700"],
+  variable: "--font-hand",
   display: "swap",
 });
 
@@ -41,13 +50,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: "MathSquads — Cours particuliers de maths dès 20€/h",
     description:
-      "Des profs issus des meilleures grandes écoles de France. Visio partout en France, présentiel à Lyon, Lille et Paris. 1ère heure offerte.",
+      "Des profs issus des grandes écoles d'ingénieurs et de commerce. Visio partout en France, présentiel à Lyon, Lille et Paris. 1ère heure offerte.",
   },
   twitter: {
     card: "summary_large_image",
     title: "MathSquads — Cours particuliers de maths dès 20€/h",
     description:
-      "Des profs issus des meilleures grandes écoles de France. Visio partout en France, présentiel à Lyon, Lille et Paris. 1ère heure offerte.",
+      "Des profs issus des grandes écoles d'ingénieurs et de commerce. Visio partout en France, présentiel à Lyon, Lille et Paris. 1ère heure offerte.",
   },
   robots: { index: true, follow: true },
 };
@@ -58,7 +67,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${inter.variable} ${poppins.variable}`}>
+    <html lang="fr" className={`${inter.variable} ${poppins.variable} ${caveat.variable}`}>
       <body className="antialiased">
         <JsonLd data={[organizationSchema(), websiteSchema(), ...foundersSchema()]} />
         <Navbar />

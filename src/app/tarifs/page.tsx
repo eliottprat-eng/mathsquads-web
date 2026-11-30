@@ -88,7 +88,7 @@ export default function TarifsPage() {
             <PricingCard
               title="Paris"
               icon="map"
-              description="Cours en présentiel dans la capitale, profs issus des meilleures écoles"
+              description="Cours en présentiel dans la capitale, profs issus des grandes écoles de commerce"
               tiers={[
                 { level: "Collège", price: 25, details: "6ème → 3ème" },
                 { level: "Lycée", price: 30, details: "2nde → Terminale" },

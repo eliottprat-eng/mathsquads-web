@@ -19,7 +19,7 @@ export function organizationSchema() {
     email: site.email,
     telephone: site.phone,
     description:
-      "Cours particuliers de maths assurés par des profs issus des meilleures grandes écoles de France. En visio partout en France et en présentiel à Lyon, Lille et Paris.",
+      "Cours particuliers de maths assurés par des profs issus des grandes écoles d'ingénieurs et de commerce françaises. En visio partout en France et en présentiel à Lyon, Lille et Paris.",
     priceRange: "20€-35€ / heure",
     areaServed: site.areaServed.map((name) => ({ "@type": "Place", name })),
     founder: founders.map((f) => ({ "@id": f.id })),

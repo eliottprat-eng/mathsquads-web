@@ -81,10 +81,19 @@ p, li, blockquote {
     background: rgba(27, 42, 68, 0.03);
   }
 
+  /* Sur-titre discret : un trait court + le libellé, sans pastille. */
   .section-tag {
-    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium;
+    @apply inline-flex items-center gap-2.5 text-sm font-semibold;
     color: #A63D21;
-    background: rgba(225, 97, 62, 0.08);
-    border: 1px solid rgba(225, 97, 62, 0.18);
+  }
+  .section-tag::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: #E1613E;
+  }
+  .section-tag-dark {
+    color: #F2A484;
   }
 }
