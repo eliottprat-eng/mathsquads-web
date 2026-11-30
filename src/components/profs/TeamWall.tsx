@@ -7,7 +7,7 @@ import { teamProfs } from "@/lib/featured-profs";
 export default function TeamWall() {
   const count = teamProfs.length;
   return (
-    <div className="relative max-w-[480px] lg:ml-auto">
+    <div className="relative max-w-[480px] lg:ml-auto lg:-translate-y-16">
       <ul className="grid grid-cols-5 md:grid-cols-4 gap-2 md:gap-3">
         {teamProfs.map((p, i) => (
           <li
@@ -27,15 +27,18 @@ export default function TeamWall() {
             />
           </li>
         ))}
-        <li className="col-span-2 md:col-span-3 flex items-center pl-2 md:pl-4">
-          <p className="font-hand text-coral-dark leading-tight text-xl md:text-[1.7rem] rotate-[-3deg]">
-            {count} profs,
-            <br />
-            choisis un par un
-            <svg aria-hidden="true" width="40" height="22" viewBox="0 0 40 22" className="inline-block ml-1 -mb-1">
-              <path d="M2 4 C 12 18, 26 18, 36 8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-              <path d="M29 7 L 36 8 L 34 15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        <li className="col-span-2 md:col-span-3 flex items-center pl-1 md:pl-3">
+          <p className="flex items-start gap-1.5 font-hand text-coral-dark leading-tight text-xl md:text-[1.7rem] rotate-[-3deg]">
+            {/* Flèche vers les visages, à gauche */}
+            <svg aria-hidden="true" width="40" height="30" viewBox="0 0 40 30" className="flex-shrink-0 mt-1 w-7 md:w-10">
+              <path d="M38 24 C 30 26, 14 22, 5 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+              <path d="M4 15 L 5 7 L 13 9" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
+            <span>
+              {count} profs,
+              <br />
+              choisis un par un
+            </span>
           </p>
         </li>
       </ul>
