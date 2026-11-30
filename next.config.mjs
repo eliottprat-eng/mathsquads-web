@@ -64,16 +64,6 @@ const nextConfig = {
     // Next 16 n'accepte plus que les qualités listées ici : 90 sert aux
     // vignettes des fiches profs (ProfCard).
     qualities: [75, 90],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "static.wixstatic.com",
-      },
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-    ],
   },
 };
 

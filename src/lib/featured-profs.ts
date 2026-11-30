@@ -21,7 +21,7 @@ export const heroProfs: Prof[] = [
   byName("Raphaël Bismuth"),
 ];
 
-/** Profs de la section « Tes futurs profs » (ceux qui ne sont pas déjà dans le hero). */
+/** Profs de la section « Tes futurs profs » (ceux qui ne sont pas déjà dans le hero), fondateurs en premier. */
 export const showcaseProfs: Prof[] = allProfs.filter(
   (p) => hasLocalPhoto(p) && !heroProfs.includes(p)
 );

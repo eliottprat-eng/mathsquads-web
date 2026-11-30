@@ -26,7 +26,7 @@ export default function ProfsShowcaseSection() {
           </Link>
         </ScrollReveal>
 
-        <ul className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-5 px-5 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 lg:grid-cols-4 sm:gap-6 sm:overflow-visible sm:pb-0">
+        <ul className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-5 px-5 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 sm:gap-5 sm:overflow-visible sm:pb-0">
           {showcaseProfs.map((prof) => (
             <li key={prof.name} className="flex-shrink-0 w-[62vw] sm:w-auto snap-start">
               <Link href="/profs" className="group block">
@@ -35,7 +35,7 @@ export default function ProfsShowcaseSection() {
                     src={prof.photo}
                     alt={`${prof.name}, prof de maths MathSquads à ${prof.city}`}
                     fill
-                    sizes="(min-width:1024px) 260px, (min-width:640px) 30vw, 62vw"
+                    sizes="(min-width:1024px) 220px, (min-width:640px) 33vw, 62vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
