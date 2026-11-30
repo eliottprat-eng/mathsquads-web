@@ -79,24 +79,29 @@ function Portrait({
   );
 }
 
-/** Carte compacte pour un prof mis en avant à côté des fondateurs. */
-function SmallProf({ prof, note }: { prof: Prof; note: string }) {
+/** Prof mis en avant à côté des fondateurs : même format, un cran plus petit. */
+function FeaturedProf({ prof, note }: { prof: Prof; note: string }) {
   return (
-    <figure className="relative flex items-center gap-3 rounded-2xl bg-white border border-ink/10 shadow-soft p-3 pr-4">
-      <div className="relative w-[72px] h-[72px] flex-shrink-0 overflow-hidden rounded-xl bg-cream-soft">
+    <figure className="relative w-[80%] flex flex-col gap-2.5">
+      <div className="relative aspect-square overflow-hidden rounded-3xl bg-cream-soft shadow-card">
         <Image
           src={prof.photo}
           alt={`${prof.name}, prof de maths MathSquads à ${prof.city}`}
           fill
-          sizes="144px"
+          sizes="(min-width:1024px) 220px, 35vw"
           className="object-cover object-top"
         />
       </div>
-      <figcaption className="leading-tight">
-        <span className="block font-display font-semibold text-ink text-[0.92rem]">{prof.name}</span>
-        <span className="block text-xs text-ink/60 mt-0.5">{prof.school}</span>
+      <figcaption className="px-1 leading-tight">
+        <span className="block font-display font-semibold text-ink text-[0.95rem]">{prof.name}</span>
+        <span className="block text-xs text-ink/60 mt-0.5">
+          Ingénieur Mines × emlyon
+        </span>
+        <span className="block text-xs font-semibold text-coral-deep mt-0.5">
+          {prof.coursesCount} cours donnés
+        </span>
       </figcaption>
-      <span className="absolute -top-5 right-3 font-hand text-xl text-coral-dark rotate-[-5deg] pointer-events-none">
+      <span className="absolute -top-7 -right-10 font-hand text-2xl text-coral-dark rotate-[-6deg] pointer-events-none">
         {note}
       </span>
     </figure>
@@ -199,7 +204,7 @@ export default function Hero() {
             </motion.div>
 
             {/* Mobile : trois visages en bande (la mosaïque est réservée aux écrans larges) */}
-            <motion.ul {...fadeUp(0.6)} className="md:hidden mt-10 grid grid-cols-[1fr_1fr_0.72fr] items-end gap-3">
+            <motion.ul {...fadeUp(0.6)} className="md:hidden mt-10 grid grid-cols-[1fr_1fr_0.85fr] items-end gap-3">
               {heroProfs.map((p, i) => (
                 <li key={p.name}>
                   <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-cream-soft">
@@ -225,17 +230,17 @@ export default function Hero() {
                   prof={eliott}
                   subtitle="Cofondateur · emlyon"
                   className="aspect-[4/5]"
-                  sizes="(min-width:1024px) 260px, 45vw"
+                  sizes="(min-width:1024px) 280px, 45vw"
                   priority
                 />
-                <SmallProf prof={raphael} note="notre ingé" />
+                <FeaturedProf prof={raphael} note="notre ingé" />
               </div>
               <div className="flex flex-col gap-8 pt-14">
                 <Portrait
                   prof={marin}
                   subtitle="Cofondateur · emlyon"
                   className="aspect-[4/5]"
-                  sizes="(min-width:1024px) 260px, 45vw"
+                  sizes="(min-width:1024px) 280px, 45vw"
                   priority
                 />
                 <motion.div
