@@ -67,7 +67,7 @@ export const cities: City[] = [
         school: "emlyon business school",
         logos: ["emlyon"],
         role: "CEO & Fondateur",
-        coursesCount: 317,
+        coursesCount: 523,
         rating: 5,
         satisfaction: "97%",
         bio: "J'adore expliquer simplement des choses compliquées. Mon truc, c'est de te faire comprendre vite, progresser vraiment et pourquoi pas commencer à aimer les maths.",
