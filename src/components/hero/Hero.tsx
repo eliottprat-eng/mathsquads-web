@@ -235,7 +235,7 @@ export default function Hero() {
                 />
                 <FeaturedProf prof={raphael} note="notre ingé" />
               </div>
-              <div className="flex flex-col gap-8 pt-14">
+              <div className="flex flex-col gap-8 pt-6">
                 <Portrait
                   prof={marin}
                   subtitle="Cofondateur · emlyon"
@@ -254,12 +254,24 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Annotation manuscrite */}
-            <div className="absolute -top-10 left-4 lg:left-8 flex items-end gap-1 text-coral-dark pointer-events-none">
-              <span className="font-hand text-2xl rotate-[-4deg]">les deux fondateurs</span>
-              <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" className="mb-[-14px]">
-                <path d="M4 4 C 14 6, 22 14, 24 28" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                <path d="M18 23 L 24 29 L 29 22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            {/* Accolade manuscrite au-dessus des deux fondateurs */}
+            <div className="absolute -top-[4.6rem] inset-x-0 mx-auto max-w-[540px] pointer-events-none text-coral-dark">
+              <p className="font-hand text-[1.7rem] text-center leading-none mb-0.5 rotate-[-2deg]">
+                les deux fondateurs
+              </p>
+              <svg aria-hidden="true" viewBox="0 0 540 38" preserveAspectRatio="none" className="w-full h-[38px]">
+                <motion.path
+                  d="M5 36 C 5 22, 12 19, 30 19 L 244 19 C 259 19, 266 13, 270 2 C 274 13, 281 19, 296 19 L 510 19 C 528 19, 535 22, 535 36"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  vectorEffect="non-scaling-stroke"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 0.9, delay: 0.8, ease: "easeInOut" }}
+                />
               </svg>
             </div>
           </motion.div>
