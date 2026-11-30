@@ -61,6 +61,9 @@ const nextConfig = {
 
   images: {
     formats: ["image/avif", "image/webp"],
+    // Next 16 n'accepte plus que les qualités listées ici : 90 sert aux
+    // vignettes des fiches profs (ProfCard).
+    qualities: [75, 90],
     remotePatterns: [
       {
         protocol: "https",

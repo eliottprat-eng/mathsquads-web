@@ -33,10 +33,14 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
+  // Ferme les menus au changement de page, pendant le rendu plutôt que dans
+  // un effet (règle react-hooks/set-state-in-effect de React 19).
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
     setMobileOpen(false);
     setDropdownOpen(false);
-  }, [pathname]);
+  }
 
   return (
     <>

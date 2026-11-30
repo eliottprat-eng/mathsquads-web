@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, CheckCircle, User, Mail, Phone, GraduationCap, MapPin, Video, AlertCircle } from "lucide-react";
+import { track } from "@vercel/analytics";
 import { sendBookingRequest, CONTACT_EMAIL, type BookingRequest } from "@/services/booking";
 
 const initialData: BookingRequest = {
@@ -34,6 +35,8 @@ export default function BookingForm() {
     setError(false);
     try {
       await sendBookingRequest(form);
+      // Conversion : demande réellement transmise (après validation FormSubmit).
+      track("reservation", { niveau: form.niveau, format: form.format, ville: form.ville });
       setSubmitted(true);
     } catch {
       setError(true);

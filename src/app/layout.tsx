@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import { Caveat, Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -73,6 +74,8 @@ export default function RootLayout({
         <Navbar />
         <main>{children}</main>
         <Footer />
+        {/* Vercel Web Analytics : sans cookie, à activer dans le tableau de bord Vercel (onglet Analytics). */}
+        <Analytics />
         {/* Chatbot Causerie (bulle flottante). Apparence et connaissances se règlent sur dashboard.causeriebot.com, pas ici. */}
         <Script
           src="https://dashboard.causeriebot.com/widget.js"
