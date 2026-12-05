@@ -7,6 +7,7 @@ const navLinks = [
   { href: "/college-lycee", label: "Collège & Lycée" },
   { href: "/cpge-postbac", label: "CPGE & Post-Bac" },
   { href: "/tarifs", label: "Nos Tarifs" },
+  { href: "/actualites", label: "Actualités" },
   { href: "/devenir-prof", label: "Devenir Prof" },
 ];
 

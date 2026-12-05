@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
+import { getArticles } from "@/lib/actualites";
 
 // Dates réelles de dernière modification substantielle par page : un
 // lastModified honnête est un signal de fraîcheur que les moteurs IA
@@ -22,10 +23,25 @@ const routes: {
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map((route) => ({
-    url: `${SITE_URL}${route.path}`,
-    lastModified: new Date(route.lastModified),
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
-  }));
+  const articles = getArticles();
+  return [
+    ...routes.map((route) => ({
+      url: `${SITE_URL}${route.path}`,
+      lastModified: new Date(route.lastModified),
+      changeFrequency: route.changeFrequency,
+      priority: route.priority,
+    })),
+    {
+      url: `${SITE_URL}/actualites`,
+      lastModified: new Date(articles[0]?.date ?? "2026-12-05"),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    },
+    ...articles.map((a) => ({
+      url: `${SITE_URL}/actualites/${a.slug}`,
+      lastModified: new Date(a.date),
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
+  ];
 }

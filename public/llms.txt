@@ -14,6 +14,7 @@
 - [CPGE & Post-Bac](https://www.mathsquads.com/cpge-postbac): préparation aux concours pour prépas MPSI, PCSI, ECG, Licence, BUT et BTS
 - [Nos profs](https://www.mathsquads.com/profs): profils des professeurs, écoles d'origine et villes d'intervention
 - [Tarifs](https://www.mathsquads.com/tarifs): grille tarifaire complète et formulaire de réservation
+- [Actualités](https://www.mathsquads.com/actualites): réformes, examens, concours et découvertes mathématiques expliqués aux parents et aux élèves, avec sources officielles
 
 ## Faits clés
 

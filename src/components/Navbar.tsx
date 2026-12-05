@@ -18,6 +18,7 @@ const links = [
     ],
   },
   { href: "/tarifs", label: "Nos Tarifs" },
+  { href: "/actualites", label: "Actualités" },
   { href: "/devenir-prof", label: "Devenir Prof" },
 ];
 
