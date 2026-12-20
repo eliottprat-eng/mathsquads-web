@@ -29,6 +29,8 @@ export interface CityPageData {
   sections: { title: string; paragraphs: string[] }[];
   levelsIntro: string;
   levels: { label: string; text: string }[];
+  /** Détail par classe : remplace la liste `levels` quand il est renseigné. */
+  levelGuides?: { title: string; text: string; link?: { href: string; label: string } }[];
   onsiteTiers: PriceTier[];
   onlineTiers: PriceTier[];
   faqHeading: string;
@@ -42,43 +44,59 @@ export const parisPage: CityPageData = {
   city: "Paris",
   profsKey: "Paris",
   profsAdjective: "parisiens",
-  title: "Cours de maths à Paris dès 25€/h",
+  title: "Cours particuliers de maths à Paris dès 25€/h",
   metaDescription:
-    "Cours particuliers de maths à Paris : profs de l'ESCP, du collège à la prépa, à domicile ou en visio. Dès 25€/h en présentiel, 20€/h en visio. 1ère heure offerte.",
+    "Prof de maths à domicile à Paris ou en visio, de la 6ème à la prépa : Seconde, Première, Terminale spé maths. Dès 25€/h, 1ère heure offerte, sans abonnement.",
   ogDescription:
     "Profs de grandes écoles, du collège à la prépa, à domicile à Paris ou en visio. Dès 25€/h en présentiel. 1ère heure offerte.",
-  heroTitle: "Cours de maths",
+  heroTitle: "Cours particuliers de maths",
   heroHighlight: "à Paris",
   heroText:
     "Des profs de grandes écoles pour progresser en maths, chez vous à Paris ou en visio. Du collège à la prépa, dès 25€/h en présentiel et 20€/h en visio.",
   datePublished: "2026-10-02",
-  dateModified: "2026-10-02",
-  dateModifiedDisplay: "2 octobre 2026",
+  dateModified: "2026-12-20",
+  dateModifiedDisplay: "20 décembre 2026",
   sections: [
     {
-      title: "Des cours de maths à Paris, là où vous en avez besoin",
+      title: "Un prof de maths à domicile à Paris, ou en visio",
       paragraphs: [
         "À Paris, le niveau d'exigence est élevé dès le collège, et la pression monte vite au lycée puis en classe préparatoire. Un élève qui décroche en maths à la rentrée peut se retrouver dépassé en quelques semaines, et le rythme des établissements parisiens laisse peu de temps pour rattraper seul.",
-        "MathSquads propose des cours particuliers de maths à Paris en présentiel, à votre domicile ou dans un lieu adapté, et en visio pour les créneaux serrés. Le prof se déplace dans les arrondissements du centre comme dans les 15e, 16e ou 17e, et dans les communes limitrophes comme Neuilly-sur-Seine, Boulogne-Billancourt ou Levallois-Perret.",
+        "MathSquads propose des cours particuliers de maths à Paris en présentiel, à votre domicile ou dans un lieu adapté, et en visio pour les créneaux serrés. Vous pouvez passer de l'un à l'autre d'une séance à la suivante, avec le même prof.",
+      ],
+    },
+    {
+      title: "Soutien scolaire en maths ou préparation d'un objectif",
+      paragraphs: [
+        "Certains élèves ont besoin de soutien scolaire : reprendre un chapitre mal compris, refaire les exercices du cours, retrouver confiance avant le prochain contrôle. D'autres suivent bien et visent plus haut : une mention au Bac, un dossier Parcoursup solide, une place en prépa.",
+        "Le travail n'est pas le même. Le premier échange sert donc à cerner le niveau, le programme suivi et l'objectif. Nos profs s'adaptent ensuite au rythme de l'établissement, que l'élève soit scolarisé dans un grand lycée du Quartier latin, à Janson-de-Sailly, à Condorcet ou dans un établissement de quartier.",
       ],
     },
     {
       title: "Des profs de l'ESCP, passés par les concours",
       paragraphs: [
         "Nos profs parisiens étudient à l'ESCP business school, dont l'histoire est liée à Paris. Ils sont passés par la classe préparatoire et par la pression des concours : ils savent précisément ce qu'on attend d'un élève, et comment le dire simplement.",
-        "Le premier échange sert à cerner le niveau, le programme suivi et l'objectif (remise à niveau, mention au Bac, concours). Nous proposons ensuite le prof le plus adapté. Si le courant ne passe pas, nous en proposons un autre sans discussion.",
+        "Si le courant ne passe pas, nous vous proposons un autre prof sans discussion.",
       ],
     },
     {
-      title: "Un accompagnement pour les lycées et prépas parisiens",
+      title: "Où ont lieu les cours : Paris, Levallois-Perret, Neuilly, Boulogne",
       paragraphs: [
-        "Nos profs s'adaptent au programme et au rythme de l'établissement de l'élève, qu'il soit scolarisé dans un grand lycée du Quartier latin, à Janson-de-Sailly, à Condorcet ou dans un établissement de quartier. Pour les étudiants en classe préparatoire, le travail porte sur la méthode, les exercices type concours et la préparation aux colles.",
+        "Le prof se déplace dans les arrondissements du centre comme dans les 15e, 16e ou 17e, et dans les communes limitrophes : Levallois-Perret, Neuilly-sur-Seine ou Boulogne-Billancourt. Indiquez votre adresse dans le formulaire : nous vous confirmons le déplacement avant la première séance.",
+        "Si aucun créneau à domicile ne convient, la visio prend le relais, avec un tableau blanc partagé sur lequel le prof et l'élève écrivent tous les deux.",
       ],
     },
     {
-      title: "Combien coûte un cours de maths à Paris ?",
+      title: "Comment se passe le premier cours ?",
       paragraphs: [
-        "Pas d'abonnement, pas de frais cachés : vous payez à la séance et vous annulez quand vous le souhaitez. Les tarifs à Paris vont de 25€/h au collège à 35€/h en CPGE et post-bac, et de 20€/h à 25€/h en visio. La première heure est offerte, sans engagement.",
+        "Vous remplissez le formulaire de réservation, en deux minutes environ. Nous vous rappelons sous 24 h pour comprendre le besoin de l'élève : sa classe, ses dernières notes, ce qui bloque, l'objectif de l'année.",
+        "Nous vous proposons ensuite le prof adapté, et la première heure a lieu. Elle est offerte et sans engagement : si elle ne vous convient pas, vous ne payez rien.",
+      ],
+    },
+    {
+      title: "Combien coûte un cours particulier de maths à Paris ?",
+      paragraphs: [
+        "En présentiel à Paris, un cours particulier de maths coûte 25€/h au collège, 30€/h au lycée et 35€/h en CPGE et post-bac. En visio, comptez 20€/h au collège et au lycée, 25€/h en prépa. La première heure est offerte.",
+        "Pas d'abonnement, pas de frais cachés : vous payez à la séance et vous arrêtez quand vous le souhaitez. Pour un lycéen qui prend une heure par semaine à domicile, cela représente 120€ pour quatre séances.",
       ],
     },
   ],
@@ -97,6 +115,44 @@ export const parisPage: CityPageData = {
       text: "MPSI, PCSI, ECG, entraînement aux colles et aux concours.",
     },
   ],
+  levelGuides: [
+    {
+      title: "Cours de maths au collège à Paris (6ème à 3ème)",
+      text: "Fractions, calcul littéral, équations, géométrie : les bases posées au collège servent dans tout le programme du lycée. On reprend ce qui n'est pas acquis et on prépare le Brevet en 3ème.",
+      link: {
+        href: "/actualites/brevet-2027-dates-epreuves-maths-28-juin-matin",
+        label: "Les dates du Brevet 2027",
+      },
+    },
+    {
+      title: "Cours de maths en Seconde à Paris",
+      text: "C'est l'année où beaucoup d'élèves voient leurs notes baisser : le rythme accélère et on attend un raisonnement rédigé, pas seulement un résultat. On travaille les fonctions, les vecteurs, les probabilités et la méthode, pour choisir ensuite ses spécialités en connaissance de cause.",
+    },
+    {
+      title: "Cours de maths en Première à Paris",
+      text: "Spécialité maths ou non, tous les élèves de Première passent l'épreuve anticipée de maths le 21 juin 2027, sans calculatrice. On entraîne les automatismes chaque semaine et on soigne la rédaction, qui rapporte désormais des points.",
+      link: {
+        href: "/actualites/epreuve-anticipee-maths-premiere-ce-qui-change-juin-2027",
+        label: "Ce qui change pour l'épreuve anticipée de maths",
+      },
+    },
+    {
+      title: "Cours de maths en Terminale à Paris : spé maths, expertes, complémentaires",
+      text: "En spécialité maths : suites, limites, dérivation, intégrales, géométrie dans l'espace et probabilités, avec des exercices type Bac corrigés ensemble et la préparation du Grand Oral. En maths expertes : nombres complexes, arithmétique, matrices. En maths complémentaires : les notions utiles pour la suite d'études visée.",
+      link: {
+        href: "/actualites/parcoursup-2027-calendrier-nouveautes-ouverture-17-decembre",
+        label: "Le calendrier Parcoursup 2027",
+      },
+    },
+    {
+      title: "Cours de maths en prépa et post-bac à Paris",
+      text: "MPSI, PCSI, ECG, licence : le travail porte sur la méthode, les exercices type concours et la préparation aux colles. L'objectif est de tenir le rythme sans accumuler de retard d'un chapitre à l'autre.",
+      link: {
+        href: "/actualites/concours-prepa-2027-inscription-scei-avant-11-janvier",
+        label: "Les dates d'inscription aux concours 2027",
+      },
+    },
+  ],
   onsiteTiers: pricingByPlace("Paris").tiers,
   onlineTiers,
   faqHeading: "Questions fréquentes : cours de maths à Paris",
@@ -106,8 +162,8 @@ export const parisPage: CityPageData = {
       a: "En présentiel à Paris, les cours coûtent 25€/h au collège, 30€/h au lycée et 35€/h en CPGE et post-bac. En visio, comptez 20€/h au collège et au lycée, 25€/h en prépa. Pas d'abonnement ni de frais cachés, et la première heure est offerte.",
     },
     {
-      q: "Les profs se déplacent-ils à domicile à Paris ?",
-      a: "Oui. Les cours en présentiel ont lieu à votre domicile ou dans un lieu adapté, dans Paris et les communes limitrophes. Si votre emploi du temps est serré, vous pouvez passer en visio d'une séance à l'autre.",
+      q: "Les profs se déplacent-ils à domicile à Paris et en proche banlieue ?",
+      a: "Oui. Les cours en présentiel ont lieu à votre domicile ou dans un lieu adapté, dans Paris et les communes limitrophes comme Levallois-Perret, Neuilly-sur-Seine ou Boulogne-Billancourt. Si votre emploi du temps est serré, vous pouvez passer en visio d'une séance à l'autre.",
     },
     {
       q: "Qui sont les profs de maths à Paris ?",
@@ -116,6 +172,10 @@ export const parisPage: CityPageData = {
     {
       q: "Pour quels niveaux donnez-vous des cours à Paris ?",
       a: "Du collège (6ème à 3ème) au lycée (Seconde à Terminale, spécialité maths, maths expertes), jusqu'aux classes préparatoires (MPSI, PCSI, ECG…) et au post-bac.",
+    },
+    {
+      q: "Proposez-vous des cours de maths expertes en Terminale à Paris ?",
+      a: "Oui. Nos profs accompagnent les élèves de Terminale en spécialité maths, en maths expertes et en maths complémentaires, à domicile à Paris (30€/h) ou en visio (20€/h).",
     },
     {
       q: "La première heure est-elle vraiment gratuite ?",

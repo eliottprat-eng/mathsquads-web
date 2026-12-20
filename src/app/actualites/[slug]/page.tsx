@@ -92,6 +92,12 @@ export default async function ArticlePage({ params }: Props) {
               Réserver ma 1ère heure gratuite
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </Link>
+            <p className="mt-5 text-sm text-ink/70 [&_a]:underline [&_a]:decoration-coral/50 [&_a]:underline-offset-4">
+              À domicile ou en visio :{" "}
+              <Link href="/cours-maths-paris">cours particuliers de maths à Paris</Link>,{" "}
+              <Link href="/cours-maths-en-ligne-lyon">à Lyon</Link> et{" "}
+              <Link href="/cours-maths-lille">à Lille</Link>.
+            </p>
           </aside>
         </div>
       </article>

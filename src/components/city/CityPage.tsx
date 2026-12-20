@@ -50,7 +50,7 @@ export default function CityPage({ data }: { data: CityPageData }) {
           faqSchema(data.faqs),
           breadcrumbSchema([
             { name: "Accueil", url: "/" },
-            { name: data.title, url: data.path },
+            { name: `Cours de maths à ${data.city}`, url: data.path },
           ]),
         ]}
       />
@@ -92,6 +92,21 @@ export default function CityPage({ data }: { data: CityPageData }) {
               Du collège à la prépa : tous les niveaux
             </h2>
             <p className="mb-4">{data.levelsIntro}</p>
+            {data.levelGuides ? (
+              <div className="flex flex-col gap-7">
+                {data.levelGuides.map((g) => (
+                  <div key={g.title}>
+                    <h3 className="font-display font-bold text-xl text-ink mb-2">{g.title}</h3>
+                    <p>{g.text}</p>
+                    {g.link && (
+                      <Link href={g.link.href} className="mt-2 inline-block text-coral-deep hover:underline">
+                        {g.link.label}
+                      </Link>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ) : (
             <ul className="flex flex-col gap-3">
               {data.levels.map((level) => (
                 <li key={level.label} className="flex gap-3">
@@ -102,7 +117,8 @@ export default function CityPage({ data }: { data: CityPageData }) {
                 </li>
               ))}
             </ul>
-            <p className="mt-4">
+            )}
+            <p className="mt-6">
               Le détail de l&apos;offre est sur les pages{" "}
               <Link href="/college-lycee" className="text-coral-deep hover:underline">
                 cours de maths collège et lycée
