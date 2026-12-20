@@ -47,6 +47,12 @@ const nextConfig = {
       { source: "/booking",     destination: "/tarifs", permanent: true },
       { source: "/services-5",  destination: "/tarifs", permanent: true },
       { source: "/services_5",  destination: "/tarifs", permanent: true },
+      { source: "/services-5-1", destination: "/tarifs", permanent: true },
+      { source: "/contact",     destination: "/tarifs", permanent: true },
+      { source: "/contact-8",   destination: "/tarifs", permanent: true },
+
+      // ── Villes (anciennes fiches service Wix) ────────────────────────────
+      { source: "/service-page/lille", destination: "/cours-maths-lille", permanent: true },
 
       // ── Recrutement ──────────────────────────────────────────────────────
       { source: "/rejoindre",    destination: "/devenir-prof", permanent: true },

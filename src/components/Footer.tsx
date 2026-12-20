@@ -75,7 +75,7 @@ export default function Footer() {
             </h3>
             <ul className="flex flex-col gap-2">
               {navLinks.map((link) => (
-                <li key={link.href + link.label}>
+                <li key={link.label}>
                   <Link
                     href={link.href}
                     className="text-sm text-white/60 hover:text-white transition-colors duration-200"
