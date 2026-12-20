@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: a.title,
     description: a.description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: { "application/rss+xml": "/actualites/feed.xml" } },
     openGraph: { type: "article", title: a.title, description: a.description, url, publishedTime: a.date },
     twitter: { title: a.title, description: a.description },
   };
@@ -40,14 +40,26 @@ export default async function ArticlePage({ params }: Props) {
     datePublished: a.date,
     dateModified: a.date,
     inLanguage: "fr-FR",
+    image: absoluteUrl("/opengraph-image"),
+    articleSection: a.category,
     mainEntityOfPage: absoluteUrl(`/actualites/${a.slug}`),
     author: { "@type": "Organization", name: site.name, url: site.url },
     publisher: { "@id": `${site.url}/#organization` },
   };
 
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Accueil", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Actualités", item: absoluteUrl("/actualites") },
+      { "@type": "ListItem", position: 3, name: a.title, item: absoluteUrl(`/actualites/${a.slug}`) },
+    ],
+  };
+
   return (
     <>
-      <JsonLd data={schema} />
+      <JsonLd data={[schema, breadcrumb]} />
       <article className="bg-cream pt-28 pb-16 lg:pt-36">
         <div className="max-w-3xl mx-auto px-5 sm:px-8">
           <Link
