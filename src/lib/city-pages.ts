@@ -197,37 +197,45 @@ export const lillePage: CityPageData = {
   city: "Lille",
   profsKey: "Lille",
   profsAdjective: "lillois",
-  title: "Cours de maths à Lille dès 20€/h",
+  title: "Cours particuliers de maths à Lille dès 20€/h",
   metaDescription:
-    "Cours particuliers de maths à Lille : profs de l'EDHEC, du collège à la prépa, à domicile ou en visio. Dès 20€/h, 1ère heure offerte, sans abonnement.",
+    "Prof de maths à domicile à Lille et dans la métropole (Villeneuve-d'Ascq, Marcq, La Madeleine) ou en visio. Du collège à la prépa, dès 20€/h, 1ère heure offerte.",
   ogDescription:
     "Profs de grandes écoles, du collège à la prépa, à domicile à Lille ou en visio. Dès 20€/h. 1ère heure offerte.",
-  heroTitle: "Cours de maths",
+  heroTitle: "Cours particuliers de maths",
   heroHighlight: "à Lille",
   heroText:
     "Des profs de l'EDHEC pour progresser en maths, chez vous à Lille ou en visio. Du collège à la prépa, dès 20€/h, première heure offerte.",
   datePublished: "2026-10-02",
-  dateModified: "2026-10-02",
-  dateModifiedDisplay: "2 octobre 2026",
+  dateModified: "2026-12-21",
+  dateModifiedDisplay: "21 décembre 2026",
   sections: [
     {
-      title: "Des cours de maths à Lille et dans la métropole",
+      title: "Où trouver un prof de maths à domicile à Lille ?",
       paragraphs: [
+        "MathSquads envoie un prof de maths chez vous à Lille et dans la métropole, du collège à la prépa, dès 20€/h au collège et 25€/h au lycée. La première heure est offerte, sans abonnement. Le même prof peut aussi faire cours en visio.",
         "Les maths sont la matière qui pèse le plus sur l'orientation, et beaucoup d'élèves lillois décrochent sans que personne ne s'en aperçoive avant le premier trimestre. Un cours particulier régulier remet de l'ordre : on reprend ce qui n'a pas été compris, on avance au rythme de l'élève et on prépare les contrôles.",
-        "MathSquads propose des cours de maths à Lille en présentiel, à domicile ou dans un lieu adapté, et en visio. Nos profs interviennent à Lille (Vieux-Lille, Vauban, Wazemmes, Lille-Centre) comme dans la métropole : Villeneuve-d'Ascq, Marcq-en-Barœul, La Madeleine, Roubaix ou Tourcoing.",
+        "Nos profs interviennent à Lille (Vieux-Lille, Vauban, Wazemmes, Lille-Centre) comme dans la métropole : Villeneuve-d'Ascq, Marcq-en-Barœul, La Madeleine, Roubaix ou Tourcoing.",
       ],
     },
     {
-      title: "Des profs de l'EDHEC, passés par les concours",
+      title: "Qui sont les profs de maths à Lille ?",
       paragraphs: [
         "Nos profs lillois étudient à l'EDHEC business school, qui compte un campus à Lille. Ils ont eux-mêmes préparé les concours et connaissent la méthode qui fonctionne : comprendre avant de mémoriser, s'entraîner sur des exercices progressifs, corriger ses erreurs.",
         "Avant le premier cours, nous échangeons pour comprendre le niveau et l'objectif de l'élève, puis nous choisissons le prof le plus adapté. Vous pouvez en changer à tout moment si le courant ne passe pas.",
       ],
     },
     {
-      title: "Lycées et prépas lillois",
+      title: "Vos profs suivent-ils le programme de mon lycée ?",
       paragraphs: [
         "Nos profs suivent le programme de l'établissement de l'élève, qu'il soit scolarisé à Faidherbe, à Baggio, à Gaston Berger, à Montebello ou ailleurs dans la métropole. Pour les étudiants en classe préparatoire, l'accent est mis sur la méthode, l'entraînement type concours et les colles.",
+      ],
+    },
+    {
+      title: "Comment se passe le premier cours ?",
+      paragraphs: [
+        "Vous remplissez le formulaire de réservation en deux minutes environ. Nous vous rappelons sous 24 h pour comprendre le besoin de l'élève : sa classe, ses dernières notes, ce qui bloque, l'objectif de l'année. Nous proposons ensuite le prof adapté.",
+        "La première heure est offerte et sans engagement : si elle ne vous convient pas, vous ne payez rien.",
       ],
     },
     {
@@ -250,6 +258,28 @@ export const lillePage: CityPageData = {
     {
       label: "Prépa CPGE & post-bac",
       text: "MPSI, PCSI, ECG, entraînement aux colles et aux concours.",
+    },
+  ],
+  levelGuides: [
+    {
+      title: "Cours de maths au collège à Lille",
+      text: "Calcul, fractions, équations, géométrie : on comble les trous avant qu'ils ne gênent au lycée, et on prépare le Brevet en 3ème.",
+      link: { href: "/actualites/brevet-2027-dates-epreuves-maths-28-juin-matin", label: "Les dates du Brevet 2027" },
+    },
+    {
+      title: "Cours de maths en Seconde et en Première à Lille",
+      text: "La Seconde décide des spécialités, la Première se termine par l'épreuve anticipée de maths du 21 juin 2027, sans calculatrice et pour tous les élèves. On travaille les automatismes et la rédaction chaque semaine.",
+      link: { href: "/actualites/epreuve-anticipee-maths-premiere-ce-qui-change-juin-2027", label: "L'épreuve anticipée de maths expliquée" },
+    },
+    {
+      title: "Cours de maths en Terminale à Lille",
+      text: "Spécialité maths, maths expertes ou complémentaires : exercices type Bac corrigés ensemble, préparation du Grand Oral et d'un dossier Parcoursup solide.",
+      link: { href: "/actualites/parcoursup-2027-calendrier-nouveautes-ouverture-17-decembre", label: "Le calendrier Parcoursup 2027" },
+    },
+    {
+      title: "Cours de maths en prépa à Lille",
+      text: "MPSI, PCSI, ECG : méthode, colles et exercices type concours, pour les étudiants de Faidherbe et des autres prépas de la métropole.",
+      link: { href: "/actualites/concours-prepa-2027-inscription-scei-avant-11-janvier", label: "Les inscriptions aux concours 2027" },
     },
   ],
   onsiteTiers: pricingByPlace("Lyon & Lille").tiers,
@@ -407,6 +437,129 @@ export const colombesPage: CityPageData = {
     },
     {
       q: "Comment réserver un cours de maths à Colombes ?",
+      a: "Remplissez le formulaire de la page tarifs, appelez le 07 83 53 57 72 ou écrivez à lamathsquad@gmail.com. Nous répondons sous 24 h.",
+    },
+  ],
+};
+
+export const lyonPage: CityPageData = {
+  path: "/cours-maths-lyon",
+  city: "Lyon",
+  profsKey: "Lyon",
+  profsAdjective: "lyonnais",
+  title: "Cours particuliers de maths à Lyon dès 20€/h",
+  metaDescription:
+    "Prof de maths à domicile à Lyon, Villeurbanne, Caluire, Écully ou en visio. Profs d'emlyon et des Mines, du collège à la prépa, dès 20€/h, 1ère heure offerte.",
+  ogDescription:
+    "Cours particuliers de maths à Lyon, à domicile ou en visio. Profs d'emlyon et des Mines Saint-Étienne, plus de 1 000 cours donnés. 1ère heure offerte.",
+  heroTitle: "Cours particuliers de maths",
+  heroHighlight: "à Lyon",
+  heroText:
+    "MathSquads est né à Lyon. Nos profs d'emlyon et des Mines Saint-Étienne donnent des cours de maths à domicile dans toute la métropole, ou en visio. Du collège à la prépa, dès 20€/h, première heure offerte.",
+  datePublished: "2026-12-21",
+  dateModified: "2026-12-21",
+  dateModifiedDisplay: "21 décembre 2026",
+  sections: [
+    {
+      title: "Où trouver un prof de maths à domicile à Lyon ?",
+      paragraphs: [
+        "MathSquads envoie un prof de maths chez vous à Lyon et dans la métropole, du collège à la prépa : 20€/h au collège, 25€/h au lycée, 30€/h en prépa et post-bac. La première heure est offerte et il n'y a pas d'abonnement.",
+        "Lyon est la ville où MathSquads a commencé : le service a été cofondé par Eliott Prat et Marin Delzoppo, étudiants à emlyon business school, et l'équipe lyonnaise a déjà donné plus de 1 000 cours de maths.",
+      ],
+    },
+    {
+      title: "Dans quels quartiers et quelles communes les profs se déplacent-ils ?",
+      paragraphs: [
+        "Les cours à domicile ont lieu dans tous les arrondissements de Lyon, de la Presqu'île à la Croix-Rousse, de la Part-Dieu à Gerland, et dans les communes de la métropole : Villeurbanne, Caluire-et-Cuire, Écully, Tassin-la-Demi-Lune, Sainte-Foy-lès-Lyon, Oullins ou Bron. Indiquez votre adresse dans le formulaire : nous vous confirmons le déplacement avant la première séance.",
+        "Si les emplois du temps ne collent pas, le même prof fait cours en visio, avec un tableau blanc partagé. Beaucoup d'élèves lyonnais alternent les deux.",
+      ],
+    },
+    {
+      title: "Qui sont les profs de maths à Lyon ?",
+      paragraphs: [
+        "Ce sont des étudiants d'emlyon business school, dont le campus est à Écully, et des Mines Saint-Étienne. Ils sont pour la plupart passés par la classe préparatoire : ils savent ce que le lycée et la prépa attendent, et comment l'expliquer simplement.",
+        "Chaque prof est recruté après un entretien et un cours test. Si le courant ne passe pas avec votre enfant, nous en proposons un autre.",
+      ],
+    },
+    {
+      title: "Vos profs connaissent-ils les lycées et les prépas lyonnais ?",
+      paragraphs: [
+        "Oui. Nos profs suivent le rythme de l'établissement, que l'élève soit au lycée du Parc, à Ampère, à Saint-Just, à La Martinière ou ailleurs dans la métropole. Pour les étudiants de prépa, le travail porte sur la méthode, les colles et les exercices type concours.",
+      ],
+    },
+    {
+      title: "Comment se passe le premier cours ?",
+      paragraphs: [
+        "Vous remplissez le formulaire de réservation en deux minutes environ. Nous vous rappelons sous 24 h pour comprendre le besoin de l'élève : sa classe, ses dernières notes, ce qui bloque, l'objectif de l'année. Nous proposons ensuite le prof adapté.",
+        "La première heure est offerte et sans engagement : si elle ne vous convient pas, vous ne payez rien.",
+      ],
+    },
+    {
+      title: "Combien coûte un cours particulier de maths à Lyon ?",
+      paragraphs: [
+        "À domicile à Lyon, un cours de maths coûte 20€/h au collège, 25€/h au lycée et 30€/h en CPGE et post-bac. En visio, comptez 20€/h au collège et au lycée, 25€/h en prépa. La première heure est offerte.",
+        "Vous payez à la séance, sans abonnement ni frais d'inscription. Pour un lycéen qui prend une heure par semaine à domicile, cela représente 100€ pour quatre séances.",
+      ],
+    },
+  ],
+  levelsIntro: "Quel que soit le niveau, le cours est construit autour de l'élève :",
+  levels: [],
+  levelGuides: [
+    {
+      title: "Cours de maths au collège à Lyon (6ème à 3ème)",
+      text: "On reprend les bases qui manquent (fractions, calcul littéral, équations, géométrie) et on prépare le Brevet en 3ème, avec des sujets des années précédentes.",
+      link: { href: "/actualites/brevet-2027-dates-epreuves-maths-28-juin-matin", label: "Les dates du Brevet 2027" },
+    },
+    {
+      title: "Cours de maths en Seconde à Lyon",
+      text: "Fonctions, vecteurs, probabilités, et surtout la rédaction d'un raisonnement : c'est l'année où l'écart se creuse, et celle où l'on choisit ses spécialités.",
+    },
+    {
+      title: "Cours de maths en Première à Lyon",
+      text: "Tous les élèves de Première passent l'épreuve anticipée de maths le 21 juin 2027, sans calculatrice. On entraîne les automatismes chaque semaine et on soigne la rédaction, qui compte désormais pour 2 points.",
+      link: { href: "/actualites/epreuve-anticipee-maths-premiere-ce-qui-change-juin-2027", label: "Ce qui change pour l'épreuve anticipée de maths" },
+    },
+    {
+      title: "Cours de maths en Terminale à Lyon",
+      text: "Spécialité maths, maths expertes, maths complémentaires : suites, limites, intégrales, probabilités, sujets type Bac et préparation du Grand Oral.",
+      link: { href: "/actualites/parcoursup-2027-calendrier-nouveautes-ouverture-17-decembre", label: "Le calendrier Parcoursup 2027" },
+    },
+    {
+      title: "Cours de maths en prépa à Lyon (MPSI, PCSI, ECG)",
+      text: "Méthode, colles, exercices type concours : nos profs sont eux-mêmes passés par la prépa et aident à tenir le rythme d'un chapitre à l'autre.",
+      link: { href: "/actualites/concours-prepa-2027-inscription-scei-avant-11-janvier", label: "Les inscriptions aux concours 2027" },
+    },
+  ],
+  onsiteTiers: pricingByPlace("Lyon & Lille").tiers,
+  onlineTiers,
+  faqHeading: "Questions fréquentes : cours de maths à Lyon",
+  faqs: [
+    {
+      q: "Combien coûtent les cours de maths à domicile à Lyon ?",
+      a: "20€/h au collège, 25€/h au lycée et 30€/h en CPGE et post-bac à domicile. En visio : 20€/h au collège et au lycée, 25€/h en prépa. Pas d'abonnement, et la première heure est offerte.",
+    },
+    {
+      q: "Les profs viennent-ils à Villeurbanne, Caluire ou Écully ?",
+      a: "Oui. Les profs se déplacent dans tous les arrondissements de Lyon et dans la métropole : Villeurbanne, Caluire-et-Cuire, Écully, Tassin-la-Demi-Lune, Sainte-Foy-lès-Lyon, Oullins, Bron. Le déplacement est confirmé avant la première séance.",
+    },
+    {
+      q: "Qui sont les profs de maths à Lyon ?",
+      a: "Des étudiants d'emlyon business school et des Mines Saint-Étienne, passés pour la plupart par la prépa. Leurs profils sont sur la page de l'équipe.",
+    },
+    {
+      q: "Pour quels niveaux donnez-vous des cours à Lyon ?",
+      a: "Du collège (6ème à 3ème) au lycée (Seconde à Terminale, spécialité maths, maths expertes et complémentaires), jusqu'aux classes préparatoires (MPSI, PCSI, ECG) et au post-bac.",
+    },
+    {
+      q: "Peut-on alterner domicile et visio ?",
+      a: "Oui. Le même prof peut venir chez vous une semaine et faire cours en visio la suivante, avec un tableau blanc partagé.",
+    },
+    {
+      q: "La première heure est-elle vraiment gratuite ?",
+      a: "Oui. La première séance est offerte et sans engagement : si elle ne vous convient pas, vous ne payez rien.",
+    },
+    {
+      q: "Comment réserver un cours de maths à Lyon ?",
       a: "Remplissez le formulaire de la page tarifs, appelez le 07 83 53 57 72 ou écrivez à lamathsquad@gmail.com. Nous répondons sous 24 h.",
     },
   ],

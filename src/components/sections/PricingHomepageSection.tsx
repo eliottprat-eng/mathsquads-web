@@ -48,7 +48,7 @@ export default function PricingHomepageSection() {
 
         <nav aria-label="Cours de maths par ville" className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink/70">
           <span className="font-semibold text-ink">Le détail par ville :</span>
-          <Link href="/cours-maths-en-ligne-lyon" className="underline underline-offset-4 decoration-ink/25 hover:decoration-coral">Lyon</Link>
+          <Link href="/cours-maths-lyon" className="underline underline-offset-4 decoration-ink/25 hover:decoration-coral">Lyon</Link>
           <Link href="/cours-maths-paris" className="underline underline-offset-4 decoration-ink/25 hover:decoration-coral">Paris</Link>
           <Link href="/cours-maths-lille" className="underline underline-offset-4 decoration-ink/25 hover:decoration-coral">Lille</Link>
           <Link href="/cours-maths-colombes" className="underline underline-offset-4 decoration-ink/25 hover:decoration-coral">Colombes</Link>

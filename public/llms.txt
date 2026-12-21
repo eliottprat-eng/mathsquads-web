@@ -11,8 +11,9 @@
 - [Accueil](https://www.mathsquads.com/): présentation du service, méthode, témoignages, tarifs et FAQ
 - [Cours de maths à Paris](https://www.mathsquads.com/cours-maths-paris): à domicile à Paris et en proche banlieue (Levallois, Neuilly, Boulogne), détail par classe
 - [Cours de maths à Colombes](https://www.mathsquads.com/cours-maths-colombes): à domicile à Colombes, Bois-Colombes, La Garenne-Colombes, Asnières, Courbevoie, Nanterre
-- [Cours de maths à Lille](https://www.mathsquads.com/cours-maths-lille): à domicile à Lille et en visio
-- [Cours de maths en ligne et à Lyon](https://www.mathsquads.com/cours-maths-en-ligne-lyon): cours en visio partout en France et en présentiel à Lyon
+- [Cours de maths à Lyon](https://www.mathsquads.com/cours-maths-lyon): à domicile à Lyon et dans la métropole (Villeurbanne, Caluire, Écully), ville d'origine de MathSquads, plus de 1 000 cours donnés par l'équipe lyonnaise
+- [Cours de maths à Lille](https://www.mathsquads.com/cours-maths-lille): à domicile à Lille et dans la métropole (Villeneuve-d'Ascq, Marcq-en-Barœul, La Madeleine) et en visio
+- [Cours de maths en ligne](https://www.mathsquads.com/cours-maths-en-ligne-lyon): cours en visio partout en France
 - [Collège & Lycée](https://www.mathsquads.com/college-lycee): programmes de la 6ème à la Terminale, Brevet, épreuve anticipée, Bac
 - [CPGE & Post-Bac](https://www.mathsquads.com/cpge-postbac): prépas MPSI, PCSI, ECG, Licence, BUT et BTS
 - [Nos profs](https://www.mathsquads.com/profs): profils des professeurs, écoles d'origine et villes
