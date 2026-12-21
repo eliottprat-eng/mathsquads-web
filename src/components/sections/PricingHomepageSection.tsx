@@ -51,6 +51,7 @@ export default function PricingHomepageSection() {
           <Link href="/cours-maths-en-ligne-lyon" className="underline underline-offset-4 decoration-ink/25 hover:decoration-coral">Lyon</Link>
           <Link href="/cours-maths-paris" className="underline underline-offset-4 decoration-ink/25 hover:decoration-coral">Paris</Link>
           <Link href="/cours-maths-lille" className="underline underline-offset-4 decoration-ink/25 hover:decoration-coral">Lille</Link>
+          <Link href="/cours-maths-colombes" className="underline underline-offset-4 decoration-ink/25 hover:decoration-coral">Colombes</Link>
           <Link href="/tarifs" className="underline underline-offset-4 decoration-ink/25 hover:decoration-coral">Tous les tarifs</Link>
         </nav>
       </div>

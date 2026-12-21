@@ -286,3 +286,128 @@ export const lillePage: CityPageData = {
     },
   ],
 };
+
+export const colombesPage: CityPageData = {
+  path: "/cours-maths-colombes",
+  city: "Colombes",
+  profsKey: "Paris",
+  profsAdjective: "d'Île-de-France",
+  title: "Cours particuliers de maths à Colombes dès 25€/h",
+  metaDescription:
+    "Prof de maths à domicile à Colombes, Bois-Colombes, La Garenne-Colombes et Asnières, ou en visio. Du collège à la prépa, dès 25€/h, 1ère heure offerte, sans abonnement.",
+  ogDescription:
+    "Cours particuliers de maths à Colombes et dans les Hauts-de-Seine, à domicile ou en visio. Profs de grandes écoles, 1ère heure offerte.",
+  heroTitle: "Cours particuliers de maths",
+  heroHighlight: "à Colombes",
+  heroText:
+    "MathSquads donne des cours particuliers de maths à domicile à Colombes et dans les communes voisines, ou en visio. Du collège à la prépa, dès 25€/h en présentiel et 20€/h en visio, première heure offerte.",
+  datePublished: "2026-12-21",
+  dateModified: "2026-12-21",
+  dateModifiedDisplay: "21 décembre 2026",
+  sections: [
+    {
+      title: "Où trouver un prof de maths à domicile à Colombes ?",
+      paragraphs: [
+        "MathSquads envoie un prof de maths à votre domicile à Colombes, du collège à la prépa, dès 25€/h. La première heure est offerte et il n'y a pas d'abonnement. Si un créneau à domicile ne convient pas, le même prof fait cours en visio.",
+        "MathSquads a été cofondé par Eliott Prat et Marin Delzoppo, étudiants à emlyon business school. Les profs sont des étudiants de grandes écoles (ESCP, emlyon, EDHEC) passés par la classe préparatoire.",
+      ],
+    },
+    {
+      title: "Dans quelles communes autour de Colombes les profs se déplacent-ils ?",
+      paragraphs: [
+        "Les cours à domicile ont lieu à Colombes et dans les communes voisines des Hauts-de-Seine : Bois-Colombes, La Garenne-Colombes, Asnières-sur-Seine, Courbevoie, Nanterre et Gennevilliers. Indiquez votre adresse dans le formulaire : nous vous confirmons le déplacement avant la première séance.",
+        "Plus loin, ou pour les semaines chargées, la visio prend le relais avec un tableau blanc partagé sur lequel le prof et l'élève écrivent tous les deux.",
+      ],
+    },
+    {
+      title: "Soutien scolaire ou objectif précis : qu'est-ce qui change ?",
+      paragraphs: [
+        "Un élève qui décroche a besoin de reprendre le chapitre mal compris, de refaire les exercices et de retrouver confiance avant le prochain contrôle. Un élève qui suit bien vise plutôt une mention au Bac, un bon dossier Parcoursup ou une place en prépa.",
+        "Le premier échange sert donc à cerner la classe, les dernières notes et l'objectif. Le prof suit ensuite le rythme de l'établissement, que l'élève soit au lycée Guy-de-Maupassant à Colombes, au lycée Albert-Camus à Bois-Colombes ou ailleurs.",
+      ],
+    },
+    {
+      title: "Comment se passe le premier cours ?",
+      paragraphs: [
+        "Vous remplissez le formulaire de réservation en deux minutes environ, ou vous appelez directement. Nous vous rappelons sous 24 h pour comprendre le besoin de l'élève, puis nous vous proposons le prof adapté.",
+        "La première heure est offerte et sans engagement : si elle ne vous convient pas, vous ne payez rien.",
+      ],
+    },
+    {
+      title: "Combien coûte un cours particulier de maths à Colombes ?",
+      paragraphs: [
+        "À domicile à Colombes, un cours particulier de maths coûte 25€/h au collège, 30€/h au lycée et 35€/h en CPGE et post-bac. En visio, comptez 20€/h au collège et au lycée, 25€/h en prépa. La première heure est offerte.",
+        "Vous payez à la séance, sans abonnement ni frais d'inscription, et vous arrêtez quand vous le souhaitez. Pour un lycéen qui prend une heure par semaine à domicile, cela représente 120€ pour quatre séances.",
+      ],
+    },
+  ],
+  levelsIntro: "Quel que soit le niveau, le cours est construit autour de l'élève :",
+  levels: [],
+  levelGuides: [
+    {
+      title: "Cours de maths au collège à Colombes (6ème à 3ème)",
+      text: "Fractions, calcul littéral, équations, géométrie : on reprend ce qui n'est pas acquis et on prépare le Brevet en 3ème.",
+      link: {
+        href: "/actualites/brevet-2027-dates-epreuves-maths-28-juin-matin",
+        label: "Les dates du Brevet 2027",
+      },
+    },
+    {
+      title: "Cours de maths en Seconde à Colombes",
+      text: "Le rythme accélère et on attend un raisonnement rédigé. On travaille les fonctions, les vecteurs, les probabilités et la méthode, pour choisir ensuite ses spécialités en connaissance de cause.",
+    },
+    {
+      title: "Cours de maths en Première à Colombes",
+      text: "Tous les élèves de Première passent l'épreuve anticipée de maths le 21 juin 2027, sans calculatrice. On entraîne les automatismes chaque semaine et on soigne la rédaction.",
+      link: {
+        href: "/actualites/epreuve-anticipee-maths-premiere-ce-qui-change-juin-2027",
+        label: "Ce qui change pour l'épreuve anticipée de maths",
+      },
+    },
+    {
+      title: "Cours de maths en Terminale à Colombes",
+      text: "Spécialité maths, maths expertes ou complémentaires : suites, limites, intégrales, probabilités, exercices type Bac corrigés ensemble et préparation du Grand Oral.",
+      link: {
+        href: "/actualites/parcoursup-2027-calendrier-nouveautes-ouverture-17-decembre",
+        label: "Le calendrier Parcoursup 2027",
+      },
+    },
+    {
+      title: "Cours de maths en prépa et post-bac",
+      text: "MPSI, PCSI, ECG, licence : méthode, exercices type concours et préparation aux colles, pour tenir le rythme d'un chapitre à l'autre.",
+      link: {
+        href: "/actualites/concours-prepa-2027-inscription-scei-avant-11-janvier",
+        label: "Les dates d'inscription aux concours 2027",
+      },
+    },
+  ],
+  onsiteTiers: pricingByPlace("Paris").tiers,
+  onlineTiers,
+  faqHeading: "Questions fréquentes : cours de maths à Colombes",
+  faqs: [
+    {
+      q: "Combien coûtent les cours de maths à domicile à Colombes ?",
+      a: "25€/h au collège, 30€/h au lycée et 35€/h en CPGE et post-bac à domicile. En visio : 20€/h au collège et au lycée, 25€/h en prépa. Pas d'abonnement, et la première heure est offerte.",
+    },
+    {
+      q: "Les profs viennent-ils à Bois-Colombes, La Garenne-Colombes ou Asnières ?",
+      a: "Oui. Les profs se déplacent à Colombes et dans les communes voisines : Bois-Colombes, La Garenne-Colombes, Asnières-sur-Seine, Courbevoie, Nanterre et Gennevilliers. Le déplacement est confirmé avant la première séance.",
+    },
+    {
+      q: "Pour quels niveaux donnez-vous des cours à Colombes ?",
+      a: "Du collège (6ème à 3ème) au lycée (Seconde à Terminale, spécialité maths, maths expertes et complémentaires), jusqu'aux classes préparatoires (MPSI, PCSI, ECG) et au post-bac.",
+    },
+    {
+      q: "Qui sont les profs ?",
+      a: "Des étudiants de grandes écoles (ESCP, emlyon, EDHEC) passés par la prépa et les concours. Leurs profils sont sur la page de l'équipe. Si le courant ne passe pas, nous proposons un autre prof.",
+    },
+    {
+      q: "La première heure est-elle vraiment gratuite ?",
+      a: "Oui. La première séance est offerte et sans engagement : si elle ne vous convient pas, vous ne payez rien.",
+    },
+    {
+      q: "Comment réserver un cours de maths à Colombes ?",
+      a: "Remplissez le formulaire de la page tarifs, appelez le 07 83 53 57 72 ou écrivez à lamathsquad@gmail.com. Nous répondons sous 24 h.",
+    },
+  ],
+};

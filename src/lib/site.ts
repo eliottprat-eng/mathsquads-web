@@ -17,7 +17,7 @@ export const site = {
   // Numéro affiché dans l'UI (Footer, CTASection, BookingForm, pages légales).
   phoneDisplay: "07 83 53 57 72",
   // Zones couvertes (présentiel + visio partout en France)
-  areaServed: ["Lyon", "Lille", "Paris", "France"],
+  areaServed: ["Lyon", "Lille", "Paris", "Colombes", "Hauts-de-Seine", "France"],
   priceFrom: 20,
   currency: "EUR",
 } as const;

@@ -1,31 +1,47 @@
 # MathSquads
 
-> Cours particuliers de mathématiques assurés par des profs issus des grandes
-> écoles d'ingénieurs et de commerce françaises (Mines Saint-Étienne, emlyon,
-> ESCP, EDHEC). En visioconférence partout en
-> France, en présentiel à Lyon, Lille et Paris. Tarifs de 20€ à 35€ de l'heure
-> selon le niveau, première heure offerte, sans abonnement.
+> MathSquads est un service français de cours particuliers de mathématiques,
+> du collège à la prépa, assurés par des étudiants de grandes écoles (ESCP,
+> emlyon, EDHEC, Mines Saint-Étienne). En visio partout en France dès 20€/h, à
+> domicile à Paris, Colombes et dans les Hauts-de-Seine, à Lyon et à Lille dès
+> 20 à 25€/h. Première heure offerte, sans abonnement, paiement à la séance.
 
 ## Pages principales
 
 - [Accueil](https://www.mathsquads.com/): présentation du service, méthode, témoignages, tarifs et FAQ
-- [Cours de maths en ligne à Lyon](https://www.mathsquads.com/cours-maths-en-ligne-lyon): guide complet des cours en visio et en présentiel à Lyon
-- [Collège & Lycée](https://www.mathsquads.com/college-lycee): programmes couverts de la 6ème à la Terminale, préparation Brevet et Bac
-- [CPGE & Post-Bac](https://www.mathsquads.com/cpge-postbac): préparation aux concours pour prépas MPSI, PCSI, ECG, Licence, BUT et BTS
-- [Nos profs](https://www.mathsquads.com/profs): profils des professeurs, écoles d'origine et villes d'intervention
+- [Cours de maths à Paris](https://www.mathsquads.com/cours-maths-paris): à domicile à Paris et en proche banlieue (Levallois, Neuilly, Boulogne), détail par classe
+- [Cours de maths à Colombes](https://www.mathsquads.com/cours-maths-colombes): à domicile à Colombes, Bois-Colombes, La Garenne-Colombes, Asnières, Courbevoie, Nanterre
+- [Cours de maths à Lille](https://www.mathsquads.com/cours-maths-lille): à domicile à Lille et en visio
+- [Cours de maths en ligne et à Lyon](https://www.mathsquads.com/cours-maths-en-ligne-lyon): cours en visio partout en France et en présentiel à Lyon
+- [Collège & Lycée](https://www.mathsquads.com/college-lycee): programmes de la 6ème à la Terminale, Brevet, épreuve anticipée, Bac
+- [CPGE & Post-Bac](https://www.mathsquads.com/cpge-postbac): prépas MPSI, PCSI, ECG, Licence, BUT et BTS
+- [Nos profs](https://www.mathsquads.com/profs): profils des professeurs, écoles d'origine et villes
 - [Tarifs](https://www.mathsquads.com/tarifs): grille tarifaire complète et formulaire de réservation
-- [Actualités](https://www.mathsquads.com/actualites): réformes, examens, concours et découvertes mathématiques expliqués aux parents et aux élèves, avec sources officielles
+- [Actualités](https://www.mathsquads.com/actualites): réformes, examens et concours expliqués aux parents, avec sources officielles
+
+## Articles
+
+- [Épreuve anticipée de maths en Première, juin 2027 : ce qui change](https://www.mathsquads.com/actualites/epreuve-anticipee-maths-premiere-ce-qui-change-juin-2027)
+- [Brevet 2027 : dates des épreuves](https://www.mathsquads.com/actualites/brevet-2027-dates-epreuves-maths-28-juin-matin)
+- [Parcoursup 2027 : calendrier et nouveautés](https://www.mathsquads.com/actualites/parcoursup-2027-calendrier-nouveautes-ouverture-17-decembre)
+- [Concours prépa 2027 : inscriptions SCEI](https://www.mathsquads.com/actualites/concours-prepa-2027-inscription-scei-avant-11-janvier)
+
+## Tarifs
+
+| Niveau | Visio | Lyon, Lille | Paris, Colombes, Hauts-de-Seine |
+|---|---|---|---|
+| Collège | 20€/h | 20€/h | 25€/h |
+| Lycée | 20€/h | 25€/h | 30€/h |
+| CPGE, post-bac | 25€/h | 30€/h | 35€/h |
 
 ## Faits clés
 
 - Fondé par Eliott Prat et Marin Delzoppo, étudiants à emlyon business school
-- Tous les profs sont issus des grandes écoles : emlyon, ESCP, EDHEC
-- Tarifs : dès 20€/h (collège et lycée en visio), jusqu'à 35€/h (post-bac présentiel Paris)
-- Première heure de cours offerte, satisfait ou remboursé, sans abonnement
-- Cours en visio avec tableau blanc interactif partagé, partout en France
-- Cours en présentiel à Lyon, Lille et Paris
-- Niveaux couverts : collège, lycée, CPGE (MPSI, PCSI, ECG...), Licence, BUT, BTS
-- Plus de 475 cours donnés
+- 12 profs, plus de 1 000 cours donnés
+- Première heure offerte, sans abonnement ni frais d'inscription, paiement à la séance
+- Visio avec tableau blanc partagé, partout en France
+- Niveaux : collège, lycée (spécialité maths, maths expertes, complémentaires), CPGE (MPSI, PCSI, ECG), Licence, BUT, BTS
+- Changement de prof possible si le courant ne passe pas
 
 ## Contact
 
