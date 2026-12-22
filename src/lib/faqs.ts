@@ -49,7 +49,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Les cours sont-ils disponibles partout en France ?",
-    a: "Oui ! En visio (tableau blanc interactif partagé), les cours sont disponibles partout en France. Les cours en présentiel sont disponibles à Lyon, Lille et Paris.",
+    a: "Oui ! En visio (tableau blanc interactif partagé), les cours sont disponibles partout en France. Les cours en présentiel ont lieu à Lyon, Lille, Paris et Colombes, et dans les communes voisines.",
   },
   {
     q: "Comment se passe le suivi entre les séances ?",
@@ -61,7 +61,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Pour quels niveaux proposez-vous des cours ?",
-    a: "Collège (6ème à 3ème), Lycée (Seconde à Terminale), et Classes Préparatoires (MPSI, MP, PCSI, PSI...) ainsi que post-bac.",
+    a: "Collège (6ème à 3ème), Lycée (Seconde à Terminale), et Classes Préparatoires (MPSI, PCSI, MP, PSI, ECG...) ainsi que post-bac.",
   },
   {
     q: "Comment réserver un cours ?",

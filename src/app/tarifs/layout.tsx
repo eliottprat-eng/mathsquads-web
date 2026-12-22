@@ -6,18 +6,18 @@ import { pricing } from "@/lib/pricing";
 export const metadata: Metadata = {
   title: "Tarifs cours particuliers de maths dès 20€/h",
   description:
-    "Nos tarifs de cours particuliers de maths : dès 20€/h, sans abonnement ni frais cachés. Visio ou présentiel à Lyon, Lille et Paris. Réservez votre 1ère heure offerte.",
+    "Nos tarifs de cours particuliers de maths : dès 20€/h, sans abonnement ni frais cachés. Visio ou présentiel à Lyon, Lille, Paris et Colombes. Réservez votre 1ère heure offerte.",
   alternates: { canonical: "/tarifs" },
   openGraph: {
     title: "Tarifs cours particuliers de maths dès 20€/h",
     description:
-      "Dès 20€/h, sans abonnement ni frais cachés. Visio ou présentiel à Lyon, Lille et Paris. Réservez votre 1ère heure offerte.",
+      "Dès 20€/h, sans abonnement ni frais cachés. Visio ou présentiel à Lyon, Lille, Paris et Colombes. Réservez votre 1ère heure offerte.",
     url: "/tarifs",
   },
   twitter: {
     title: "Tarifs cours particuliers de maths dès 20€/h",
     description:
-      "Dès 20€/h, sans abonnement ni frais cachés. Visio ou présentiel à Lyon, Lille et Paris. Réservez votre 1ère heure offerte.",
+      "Dès 20€/h, sans abonnement ni frais cachés. Visio ou présentiel à Lyon, Lille, Paris et Colombes. Réservez votre 1ère heure offerte.",
   },
 };
 

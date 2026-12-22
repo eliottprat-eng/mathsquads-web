@@ -18,6 +18,8 @@ export const site = {
   phoneDisplay: "07 83 53 57 72",
   // Zones couvertes (présentiel + visio partout en France)
   areaServed: ["Lyon", "Lille", "Paris", "Colombes", "Hauts-de-Seine", "France"],
+  // Fiche Google (lien public relevé le 22/12/2026). Ajouter /review pour demander un avis.
+  googleProfile: "https://g.page/r/CU4TceGVS_qgEBM",
   priceFrom: 20,
   currency: "EUR",
 } as const;

@@ -33,3 +33,5 @@
 [2026-11-30] | Le favicon en ligne était encore celui de Vercel (triangle) et le schema Organization déclarait le logo d'emlyon | `src/app/favicon.ico`, `icon.png`, `apple-icon.png` et `site.logo` pointent maintenant vers le logo MathSquads (`public/images/logo-mathsquads.png`). À vérifier après tout changement d'identité visuelle.
 
 [2026-12-22] | Le bouton d'appel de la barre mobile était recouvert par la bulle de chat Causerie, sur le site en ligne aussi | La bulle occupe le coin bas droit : ne rien placer de cliquable dessous, et faire les captures mobiles avec le chat chargé.
+
+[2026-12-22] | Le programme de maths de Seconde et de Première a changé à la rentrée 2026 (BO n° 14 du 2 avril 2026), celui de Terminale change à la rentrée 2027 | Avant d'écrire sur un programme, une date ou un coefficient, vérifier education.gouv.fr ou Onisep. À la rentrée 2027, réviser /cours-maths-terminale (src/lib/level-pages.ts).

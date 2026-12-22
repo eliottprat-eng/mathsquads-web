@@ -19,9 +19,11 @@ const resourceLinks = [
   { href: "/cours-maths-lille", label: "Cours de maths à Lille" },
   { href: "/cours-maths-colombes", label: "Cours de maths à Colombes" },
   { href: "/cours-maths-en-ligne-lyon", label: "Cours de maths en visio" },
-  { href: "/cpge-postbac", label: "Cours maths CPGE" },
-  { href: "/college-lycee", label: "Cours maths Lycée" },
-  { href: "/college-lycee", label: "Cours maths Collège" },
+  { href: "/cpge-postbac", label: "Cours de maths en prépa" },
+  { href: "/cours-maths-seconde", label: "Cours de maths en Seconde" },
+  { href: "/cours-maths-premiere", label: "Cours de maths en Première" },
+  { href: "/cours-maths-terminale", label: "Cours de maths en Terminale" },
+  { href: "/college-lycee", label: "Cours de maths au collège" },
 ];
 
 export default function Footer() {
@@ -64,7 +66,7 @@ export default function Footer() {
                 <div className="w-8 h-8 rounded-lg bg-white/8 flex items-center justify-center flex-shrink-0">
                   <MapPin size={14} className="text-coral" />
                 </div>
-                Lyon · Lille · Paris &amp; toute la France (visio)
+                Lyon · Lille · Paris · Colombes &amp; toute la France (visio)
               </div>
             </div>
           </div>

@@ -5,8 +5,10 @@ import HandUnderline from "@/components/ui/HandUnderline";
 import ProfMosaic from "@/components/profs/ProfMosaic";
 import { TestimonialCard } from "@/components/sections/TestimonialsSection";
 import CTASection from "@/components/sections/CTASection";
+import { LevelContent } from "@/components/level/LevelPage";
 import { profsByName } from "@/lib/featured-profs";
-import { minPrice, pricing } from "@/lib/pricing";
+import { minPrice } from "@/lib/pricing";
+import { prepaPage } from "@/lib/level-pages";
 import { testimonials } from "@/lib/testimonials";
 
 const programs = [
@@ -53,10 +55,6 @@ const strengths = [
 ];
 
 const prepaTestimonial = testimonials.find((t) => /prépa/i.test(t.grade));
-const cpgePrices = pricing.map((f) => ({
-  place: f.place,
-  price: f.tiers.find((t) => t.level === "CPGE / Post-bac")!.price,
-}));
 
 export default function CPGEPostBacPage() {
   return (
@@ -145,24 +143,11 @@ export default function CPGEPostBacPage() {
 
           <div className="flex flex-col gap-6">
             {prepaTestimonial && <TestimonialCard t={prepaTestimonial} delay={0} />}
-            <div className="card p-6">
-              <h3 className="font-display font-bold text-lg text-ink mb-4">Tarifs CPGE & post-bac</h3>
-              <dl className="divide-y divide-ink/10">
-                {cpgePrices.map((p) => (
-                  <div key={p.place} className="flex items-center justify-between py-2.5">
-                    <dt className="text-ink/75">{p.place}</dt>
-                    <dd className="font-display font-bold text-lg text-ink">{p.price}&nbsp;€/h</dd>
-                  </div>
-                ))}
-              </dl>
-              <Link href="/tarifs#booking" className="btn-primary w-full mt-5 text-sm group">
-                Réserver ma 1ère heure gratuite
-                <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
           </div>
         </div>
       </section>
+
+      <LevelContent data={prepaPage} />
 
       <CTASection />
     </>

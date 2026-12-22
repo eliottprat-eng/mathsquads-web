@@ -23,6 +23,7 @@ const levels = [
       "Préparation au Brevet",
     ],
     goal: "Consolider les bases, reprendre confiance, préparer le Brevet.",
+    links: [],
   },
   {
     name: "Lycée",
@@ -36,6 +37,11 @@ const levels = [
       "Préparation au Bac",
     ],
     goal: "Maîtriser le programme et viser une très bonne note au Bac.",
+    links: [
+      { href: "/cours-maths-seconde", label: "Cours de maths en Seconde" },
+      { href: "/cours-maths-premiere", label: "Cours de maths en Première" },
+      { href: "/cours-maths-terminale", label: "Cours de maths en Terminale" },
+    ],
   },
 ];
 
@@ -126,6 +132,17 @@ export default function CollegeLyceePage() {
                   <span className="font-semibold text-ink">Objectif : </span>
                   {level.goal}
                 </p>
+                {level.links.length > 0 && (
+                  <ul className="mt-4 flex flex-col gap-1.5">
+                    {level.links.map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} className="text-coral-deep hover:underline">
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </article>
             ))}
           </div>

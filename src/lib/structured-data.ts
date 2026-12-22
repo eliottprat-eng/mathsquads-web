@@ -16,10 +16,12 @@ export function organizationSchema() {
     name: site.name,
     url: site.url,
     logo: site.logo,
+    sameAs: [site.googleProfile],
+    hasMap: site.googleProfile,
     email: site.email,
     telephone: site.phone,
     description:
-      "Cours particuliers de maths assurés par des profs issus des grandes écoles d'ingénieurs et de commerce françaises. En visio partout en France et en présentiel à Lyon, Lille et Paris.",
+      "Cours particuliers de maths assurés par des profs issus des grandes écoles d'ingénieurs et de commerce françaises. En visio partout en France et en présentiel à Lyon, Lille, Paris et Colombes.",
     priceRange: "20€-35€ / heure",
     areaServed: site.areaServed.map((name) => ({ "@type": "Place", name })),
     founder: founders.map((f) => ({ "@id": f.id })),
@@ -94,7 +96,7 @@ export function courseSchema(opts: {
       {
         "@type": "CourseInstance",
         courseMode: "onsite",
-        location: { "@type": "Place", name: "Lyon, Lille et Paris" },
+        location: { "@type": "Place", name: "Lyon, Lille, Paris et Colombes" },
       },
     ],
     offers: {

@@ -11,7 +11,15 @@ import { cities } from "@/lib/profs";
 import type { CityPageData, PriceTier } from "@/lib/city-pages";
 import { breadcrumbSchema, courseSchema, faqSchema, webPageSchema } from "@/lib/structured-data";
 
-function PriceTable({ title, tiers }: { title: string; tiers: PriceTier[] }) {
+const levelLinks = [
+  { href: "/college-lycee", label: "collège" },
+  { href: "/cours-maths-seconde", label: "Seconde" },
+  { href: "/cours-maths-premiere", label: "Première" },
+  { href: "/cours-maths-terminale", label: "Terminale" },
+  { href: "/cpge-postbac", label: "prépa et post-bac" },
+];
+
+export function PriceTable({ title, tiers }: { title: string; tiers: PriceTier[] }) {
   return (
     <div className="card p-6">
       <h3 className="font-display font-bold text-lg text-ink mb-3">{title}</h3>
@@ -119,14 +127,15 @@ export default function CityPage({ data }: { data: CityPageData }) {
             </ul>
             )}
             <p className="mt-6">
-              Le détail de l&apos;offre est sur les pages{" "}
-              <Link href="/college-lycee" className="text-coral-deep hover:underline">
-                cours de maths collège et lycée
-              </Link>{" "}
-              et{" "}
-              <Link href="/cpge-postbac" className="text-coral-deep hover:underline">
-                cours de maths prépa CPGE et post-bac
-              </Link>
+              Le détail par classe :{" "}
+              {levelLinks.map((l, i) => (
+                <span key={l.href}>
+                  {i > 0 && ", "}
+                  <Link href={l.href} className="text-coral-deep hover:underline">
+                    {l.label}
+                  </Link>
+                </span>
+              ))}
               .
             </p>
           </section>

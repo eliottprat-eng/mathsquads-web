@@ -5,7 +5,7 @@ import { stats } from "@/lib/stats";
 // Le texte reste intégral ; la fiche « en bref » à droite le rend lisible d'un coup d'œil.
 const facts = [
   { term: "Niveaux", value: "Collège, lycée, prépa (CPGE) et post-bac" },
-  { term: "Format", value: "Visio partout en France, présentiel à Lyon, Lille et Paris" },
+  { term: "Format", value: "Visio partout en France, présentiel à Lyon, Lille, Paris et Colombes" },
   { term: "Tarifs", value: "De 20 € à 35 € de l'heure, sans abonnement" },
   { term: "1ère heure", value: "Offerte, satisfait ou remboursé" },
   { term: "Profs", value: `${stats.profsCount} profs, ${stats.coursDonnesTexte}+ cours donnés` },
@@ -24,7 +24,7 @@ export default function DefinitionSection() {
             fondé par Eliott Prat et Marin Delzoppo, étudiants à emlyon business school.
             Les cours sont assurés exclusivement par des profs issus des grandes écoles
             d&apos;ingénieurs et de commerce françaises (Mines Saint-Étienne, emlyon, ESCP, EDHEC),
-            en visioconférence partout en France ou en présentiel à Lyon, Lille et Paris.
+            en visioconférence partout en France ou en présentiel à Lyon, Lille, Paris et Colombes.
           </p>
           <p className="text-ink/75 leading-relaxed">
             Les tarifs vont de 20€ à 35€ de l&apos;heure selon le niveau (collège, lycée,
