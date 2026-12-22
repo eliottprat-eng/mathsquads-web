@@ -13,11 +13,10 @@ const facts = [
 
 export default function DefinitionSection() {
   return (
-    <section aria-label="Qu'est-ce que MathSquads" className="relative py-20 bg-cream">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-16 items-start">
+    <section aria-label="Qu'est-ce que MathSquads" className="relative pt-24 pb-4 lg:pt-32 bg-cream">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-16 items-start">
         <div>
-          <p className="section-tag mb-4">En bref</p>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-ink mb-6">
+          <h2 className="font-display font-bold text-3xl sm:text-5xl leading-[1.05] tracking-[-0.035em] text-ink mb-6">
             Qu&apos;est-ce que MathSquads ?
           </h2>
           <p className="text-ink/75 leading-relaxed mb-4">

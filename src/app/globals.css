@@ -32,6 +32,7 @@ h1, h2, h3, h4 {
 
 /* Poppins est large par defaut : un tracking negatif resserre les gros titres. */
 h1, h2 {
+  text-wrap: balance;
   letter-spacing: -0.02em;
 }
 
@@ -56,6 +57,20 @@ p, li, blockquote {
 }
 
 @layer components {
+  /* Papier quadrillé discret, repris de la copie d'élève. */
+  .quadrillage {
+    background-image:
+      linear-gradient(rgba(27, 42, 68, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(27, 42, 68, 0.055) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .quadrillage-tableau {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
   .card {
     @apply bg-white rounded-2xl shadow-soft;
     border: 1px solid rgba(27, 42, 68, 0.08);
@@ -81,6 +96,15 @@ p, li, blockquote {
     background: rgba(27, 42, 68, 0.03);
   }
 
+  /* Petits écrans : un libellé long passe à la ligne au lieu de déborder. */
+  @media (max-width: 400px) {
+    .btn-primary,
+    .btn-secondary {
+      white-space: normal;
+      text-align: center;
+    }
+  }
+
   /* Sur-titre discret : un trait court + le libellé, sans pastille. */
   .section-tag {
     @apply inline-flex items-center gap-2.5 text-sm font-semibold;
@@ -95,5 +119,16 @@ p, li, blockquote {
   }
   .section-tag-dark {
     color: #F2A484;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid #E1613E;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

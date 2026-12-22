@@ -14,18 +14,6 @@ const byName = (name: string): Prof => {
 
 const hasLocalPhoto = (p: Prof) => p.photo.startsWith("/");
 
-/** Hero : les deux fondateurs en grand, puis Raphaël Soeung en plus petit. */
-export const heroProfs: Prof[] = [
-  byName("Eliott Prat"),
-  byName("Marin Delzoppo"),
-  byName("Raphaël Soeung"),
-];
-
-/** Profs de la section « Tes futurs profs » (ceux qui ne sont pas déjà dans le hero). */
-export const showcaseProfs: Prof[] = allProfs.filter(
-  (p) => hasLocalPhoto(p) && !heroProfs.includes(p)
-);
-
 /** Petite pile d'avatars utilisée comme preuve sociale. */
 export const avatarProfs: Prof[] = allProfs.filter(hasLocalPhoto).slice(0, 5);
 

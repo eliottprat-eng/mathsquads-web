@@ -11,7 +11,12 @@ export default function MobileStickyCTA() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 600);
+    // Masquée dès que le formulaire est à l'écran : elle recouvrirait ses champs.
+    const onScroll = () => {
+      const form = document.getElementById("reserver")?.getBoundingClientRect();
+      const surForm = !!form && form.top < window.innerHeight * 0.7 && form.bottom > 0;
+      setVisible(window.scrollY > 600 && !surForm);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -27,11 +32,8 @@ export default function MobileStickyCTA() {
           transition={{ duration: 0.25, ease: "easeOut" }}
           className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur border-t border-ink/10 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
         >
-          <div className="flex items-center gap-3">
-            <Link href="/tarifs#booking" className="btn-primary flex-1 justify-center text-sm py-3">
-              Réserver ma 1ère heure gratuite
-              <ArrowRight size={16} />
-            </Link>
+          {/* À droite, on laisse la place de la bulle de chat, qui recouvrait le bouton d'appel. */}
+          <div className="flex items-center gap-3 pr-[4.9rem]">
             <a
               href="tel:0783535772"
               aria-label="Appeler MathSquads"
@@ -39,6 +41,10 @@ export default function MobileStickyCTA() {
             >
               <Phone size={18} />
             </a>
+            <Link href="#reserver" className="btn-primary flex-1 justify-center text-sm px-3 py-3">
+              Ma 1ère heure offerte
+              <ArrowRight size={16} />
+            </Link>
           </div>
         </motion.div>
       )}

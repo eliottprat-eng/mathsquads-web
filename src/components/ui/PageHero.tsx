@@ -17,7 +17,7 @@ export default function PageHero({
   aside?: ReactNode;
 }) {
   return (
-    <section className="relative bg-cream overflow-hidden">
+    <section className="relative bg-cream quadrillage overflow-hidden">
       <div
         className={`max-w-6xl mx-auto px-5 sm:px-8 pt-28 pb-14 lg:pt-36 lg:pb-20 ${
           aside ? "grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-16 items-center" : ""
@@ -26,8 +26,8 @@ export default function PageHero({
         <div className="max-w-2xl">
           <p className="text-sm font-semibold text-coral-deep mb-5">{eyebrow}</p>
           <h1
-            className="font-display font-bold text-ink leading-[1.06] mb-6"
-            style={{ fontSize: "clamp(2.4rem, 4.6vw, 4rem)" }}
+            className="font-display font-bold text-ink leading-[1.02] tracking-[-0.04em] mb-6"
+            style={{ fontSize: "clamp(2.6rem, 5.4vw, 5rem)" }}
           >
             {title}
           </h1>

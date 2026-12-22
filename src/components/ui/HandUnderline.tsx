@@ -22,7 +22,7 @@ export default function HandUnderline({
         aria-hidden="true"
         viewBox="0 0 300 20"
         preserveAspectRatio="none"
-        className="absolute left-0 -bottom-2 w-full h-[0.32em] text-coral"
+        className="absolute left-0 -bottom-[0.13em] w-full h-[0.32em] text-coral"
       >
         <motion.path
           d="M4 14 C 60 6, 120 4, 180 8 S 270 14, 296 6"

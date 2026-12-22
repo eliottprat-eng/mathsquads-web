@@ -1,3 +1,28 @@
+# Refonte 2027 : « le site est un cours » (branche refonte-2027, 2026-12-22)
+
+Idée : le visiteur comprend une vraie notion en quelques secondes, puis réserve. Identité inchangée
+(crème, encre, corail, or, sauge, Poppins / Inter / Caveat, logo M²). Rien en prod sans l'ok de Marin.
+
+Critères : promesse, prix et 1ère heure offerte lisibles sans scroller ; chaque interaction marche au doigt,
+à la souris et au clavier ; aucun chiffre ni avis inventé ; formulaire prérempli et envoi inchangé ; SEO gardé
+(title, FAQ, bloc définition, liens villes) ; 375 px sans débordement.
+
+- [x] 1. Hero : courbe à manipuler, fondateurs détourés sous la courbe
+- [x] 1-vérif. sommet atteint à la souris, au doigt, au clavier
+- [x] 2. Déclic : le carré (a+b)² au scroll, tableau bleu nuit
+- [x] 3. Profs : leur façon d'expliquer, un par un
+- [x] 4. Résultats : 8 à 16
+- [x] 5. Défi du jour : 21 questions, collège / lycée / prépa
+- [x] 5-vérif. script scripts/check-defis.mts
+- [x] 6. Réservation : niveau + lieu = prix, profs, formulaire prérempli
+- [x] 6-vérif. contenu envoyé intercepté, aucun vrai mail
+- [x] 7. Copie du visiteur : la note passe de 8 à 20
+- [x] 8. Check final : build, lint, parcours complet 1440 et 375
+
+- [ ] 9. Mise en ligne : attend l'ok de Marin
+
+---
+
 # Refonte design MathSquads — clair, chaleureux, rassurant
 
 Direction validée par Marin : fond clair, palette chaleureuse (corail + navy encre + or

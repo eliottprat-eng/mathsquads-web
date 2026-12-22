@@ -10,14 +10,17 @@ export default function FAQSection({
   faqs = homeFaqs,
   title = "Questions fréquentes.",
   bg = "bg-cream",
+  large = false,
 }: {
   faqs?: Faq[];
   title?: string;
   bg?: string;
+  /** Largeur des sections de l'accueil (les autres pages sont plus étroites). */
+  large?: boolean;
 }) {
   return (
     <section id="faq" className={`relative py-24 ${bg}`}>
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-16">
+      <div className={`${large ? "max-w-7xl" : "max-w-6xl"} mx-auto px-5 sm:px-8 grid lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-16`}>
         <div className="lg:sticky lg:top-28 self-start">
           <SectionLabel label="FAQ" />
           <h2

@@ -3,8 +3,7 @@
 import { motion } from "framer-motion";
 import { Star, Trophy, GraduationCap, TrendingUp, ShieldCheck } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { testimonials, type Testimonial, type ResultIcon } from "@/lib/testimonials";
+import { type Testimonial, type ResultIcon } from "@/lib/testimonials";
 import { readableAccent } from "@/lib/palette";
 
 const resultIcons: Record<ResultIcon, typeof Trophy> = {
@@ -64,30 +63,5 @@ export function TestimonialCard({ t, delay }: { t: Testimonial; delay: number })
         </div>
       </motion.div>
     </ScrollReveal>
-  );
-}
-
-export default function TestimonialsSection() {
-  return (
-    <section className="relative py-24 overflow-hidden">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <ScrollReveal className="max-w-2xl mb-12">
-          <SectionLabel label="Témoignages" />
-          <h2 className="font-display font-bold text-3xl sm:text-5xl text-ink leading-tight">
-            Ils ont transformé leurs résultats.
-          </h2>
-        </ScrollReveal>
-
-        {/* Une seule liste : défilement horizontal sur mobile, grille 2×2 dès md.
-            (Avant, la liste était rendue deux fois dans le HTML, une par format.) */}
-        <ul className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory -mx-5 px-5 md:mx-0 md:px-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:pb-0">
-          {testimonials.map((t, i) => (
-            <li key={t.name} className="flex-shrink-0 w-[85vw] snap-center md:w-auto">
-              <TestimonialCard t={t} delay={i * 0.08} />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
   );
 }

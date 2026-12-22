@@ -12,8 +12,8 @@ const links = [
   {
     label: "Niveaux",
     children: [
-      { href: "/college-lycee", label: "Collège", sub: "6ème → 3ème", icon: BookOpen },
-      { href: "/college-lycee", label: "Lycée", sub: "2nde → Terminale", icon: Target },
+      { href: "/college-lycee", label: "Collège", sub: "6ème à 3ème", icon: BookOpen },
+      { href: "/college-lycee", label: "Lycée", sub: "2nde à Terminale", icon: Target },
       { href: "/cpge-postbac", label: "CPGE & Post-Bac", sub: "Grandes Écoles", icon: Trophy },
     ],
   },
@@ -72,6 +72,7 @@ export default function Navbar() {
                   <div key={link.label} className="relative">
                     <button
                       onClick={() => setDropdownOpen(!dropdownOpen)}
+                      aria-expanded={dropdownOpen}
                       className={`flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                         link.children.some((c) => c.href === pathname)
                           ? "text-coral-deep bg-coral/8"
@@ -137,8 +138,8 @@ export default function Navbar() {
 
             {/* CTA */}
             <div className="hidden lg:flex items-center gap-3">
-              <Link href="/tarifs" className="btn-primary text-sm">
-                1ère heure gratuite
+              <Link href="/tarifs#booking" className="btn-primary text-sm">
+                1ère heure offerte
               </Link>
             </div>
 
@@ -212,8 +213,8 @@ export default function Navbar() {
                 )}
               </nav>
               <div className="mt-6">
-                <Link href="/tarifs" className="btn-primary w-full text-center">
-                  1ère heure gratuite
+                <Link href="/tarifs#booking" className="btn-primary w-full text-center">
+                  1ère heure offerte
                 </Link>
               </div>
             </motion.div>

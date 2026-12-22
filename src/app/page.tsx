@@ -4,15 +4,15 @@ import { homeFaqs } from "@/lib/faqs";
 import { faqSchema } from "@/lib/structured-data";
 import Hero from "@/components/hero/Hero";
 import SchoolLogosSection from "@/components/sections/SchoolLogosSection";
+import DeclicSection from "@/components/accueil/DeclicSection";
 import DefinitionSection from "@/components/sections/DefinitionSection";
-import HowItWorksSection from "@/components/sections/HowItWorksSection";
-import ProfsShowcaseSection from "@/components/sections/ProfsShowcaseSection";
-import ConstatSection from "@/components/sections/ConstatSection";
-import ForWhoSection from "@/components/sections/ForWhoSection";
-import TestimonialsSection from "@/components/sections/TestimonialsSection";
-import PricingHomepageSection from "@/components/sections/PricingHomepageSection";
+import ProfsSection from "@/components/accueil/ProfsSection";
+import ResultatsSection from "@/components/accueil/ResultatsSection";
+import DefiSection from "@/components/accueil/DefiSection";
+import PremierCoursSection from "@/components/accueil/PremierCoursSection";
+import TarifsTable from "@/components/accueil/TarifsTable";
+import CopieNote from "@/components/accueil/CopieNote";
 import FAQSection from "@/components/sections/FAQSection";
-import CTASection from "@/components/sections/CTASection";
 import MobileStickyCTA from "@/components/ui/MobileStickyCTA";
 
 export const metadata: Metadata = {
@@ -40,22 +40,21 @@ export default function HomePage() {
     <>
       <JsonLd data={faqSchema(homeFaqs)} />
 
-      {/* Ordre pensé pour un parent : qui sont les profs, comment ça marche,
-          preuves, prix, questions. Chaque section n'apparaît qu'une fois. */}
+      {/* La page est un cours : on comprend une notion, on découvre qui explique
+          comme ça, on voit les résultats, on se teste, puis on réserve. */}
       <Hero />
       <SchoolLogosSection />
-      {/* Bloc définition citable (GEO), gardé dans le premier tiers de la page */}
+      <DeclicSection />
+      {/* Bloc définition citable (GEO), gardé dans le premier tiers du HTML */}
       <DefinitionSection />
-      <HowItWorksSection />
-      <ProfsShowcaseSection />
-      <ConstatSection />
-      <ForWhoSection />
-      <TestimonialsSection />
-      <PricingHomepageSection />
-      <FAQSection />
-      <CTASection />
+      <ProfsSection />
+      <ResultatsSection />
+      <DefiSection />
+      <PremierCoursSection />
+      <TarifsTable />
+      <FAQSection bg="bg-cream-soft" large />
 
-      {/* CTA sticky mobile */}
+      <CopieNote />
       <MobileStickyCTA />
     </>
   );

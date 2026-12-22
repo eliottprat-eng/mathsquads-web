@@ -19,14 +19,16 @@ const initialData: BookingRequest = {
 const niveaux = ["Collège", "Lycée", "Prépa (CPGE)", "Post-bac", "Autre"];
 const formats = ["Visio (partout en France)", "Présentiel", "Peu importe"];
 
-export default function BookingForm() {
-  const [form, setForm] = useState<BookingRequest>(initialData);
+/** `defaults` préremplit le formulaire (accueil) ; ce que l'élève saisit a toujours priorité. */
+export default function BookingForm({ defaults }: { defaults?: Partial<BookingRequest> }) {
+  const [saisie, setSaisie] = useState<Partial<BookingRequest>>({});
+  const form: BookingRequest = { ...initialData, ...defaults, ...saisie };
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+    setSaisie((s) => ({ ...s, [e.target.name]: e.target.value }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
