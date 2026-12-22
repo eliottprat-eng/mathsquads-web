@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, CheckCircle, User, Mail, Phone, GraduationCap, MapPin, Video, AlertCircle } from "lucide-react";
 import { track } from "@vercel/analytics";
+import ChampPiege, { estUnRobot } from "@/components/forms/ChampPiege";
 import { sendBookingRequest, CONTACT_EMAIL, type BookingRequest } from "@/services/booking";
 
 const initialData: BookingRequest = {
@@ -31,8 +32,9 @@ export default function BookingForm({ defaults }: { defaults?: Partial<BookingRe
     setSaisie((s) => ({ ...s, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (estUnRobot(e.currentTarget)) return setError(true);
     setLoading(true);
     setError(false);
     try {
@@ -88,6 +90,7 @@ export default function BookingForm({ defaults }: { defaults?: Partial<BookingRe
             </motion.div>
           ) : (
             <motion.form key="form" onSubmit={handleSubmit} initial={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <ChampPiege />
               <h3 className="font-display font-bold text-2xl text-ink mb-2">
                 Réserver ma 1ère heure gratuite
               </h3>

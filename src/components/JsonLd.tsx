@@ -5,8 +5,8 @@ export default function JsonLd({ data }: { data: Record<string, unknown> | Recor
   return (
     <script
       type="application/ld+json"
-      // JSON.stringify output is safe to inject; no user-controlled input here.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      // « < » échappé : un texte contenant </script> ne peut pas sortir de la balise.
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
     />
   );
 }

@@ -53,12 +53,13 @@ async function sendContact(
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       signal: controller.signal,
       body: JSON.stringify({
-        _subject: subject,
+        _subject: subject.slice(0, 200),
         _template: "table",
         _captcha: "false",
         // Répondre au mail reçu répond directement à l'élève.
         _replyto: replyTo,
-        ...fields,
+        // Borne la taille : un texte géant ne sature ni la boîte mail ni le CRM.
+        ...Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, v.slice(0, 3000)])),
       }),
     });
 

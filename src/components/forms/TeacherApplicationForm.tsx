@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, Send, AlertCircle } from "lucide-react";
+import ChampPiege, { estUnRobot } from "@/components/forms/ChampPiege";
 import { sendTeacherApplication, CONTACT_EMAIL } from "@/services/booking";
 
 // Formulaire de candidature prof (logique d'envoi inchangée, cf. services/booking).
@@ -16,8 +17,9 @@ export default function TeacherApplicationForm() {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (estUnRobot(e.currentTarget)) return setError(true);
     setLoading(true);
     setError(false);
     try {
@@ -60,6 +62,7 @@ export default function TeacherApplicationForm() {
         </motion.div>
       ) : (
         <motion.form key="form" onSubmit={handleSubmit} exit={{ opacity: 0 }}>
+          <ChampPiege />
           <h3 className="font-display font-bold text-xl text-ink mb-2">
             Candidater
           </h3>

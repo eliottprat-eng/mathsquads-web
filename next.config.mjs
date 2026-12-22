@@ -1,5 +1,47 @@
+const isDev = process.env.NODE_ENV === "development";
+
+// Liste blanche : le navigateur refuse tout script, envoi de données ou cadre
+// vers un hôte absent d'ici. Nouveau service externe (chat, vidéo, mesure
+// d'audience) = l'ajouter ici, sinon il sera bloqué en silence.
+// 'unsafe-inline' reste nécessaire : les pages sont statiques, donc sans nonce
+// possible. À remplacer par un nonce si le site gère un jour des comptes.
+const CAUSERIE = "https://dashboard.causeriebot.com";
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${CAUSERIE}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  `font-src 'self' data: ${CAUSERIE}`,
+  `media-src 'self' blob: ${CAUSERIE}`,
+  `connect-src 'self' https://formsubmit.co ${CAUSERIE}${isDev ? " ws:" : ""}`,
+  "frame-src 'none'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  poweredByHeader: false,
+
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: csp },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // Micro laissé au site : le chat Causerie propose la dictée vocale.
+          { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=(), payment=()" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+        ],
+      },
+    ];
+  },
+
   async redirects() {
     return [
       // ── Canonicalisation de l'hôte ───────────────────────────────────────
