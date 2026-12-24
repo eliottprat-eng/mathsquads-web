@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Analytics } from "@vercel/analytics/next";
+import Audience from "@/components/Audience";
 import { Caveat, Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -68,14 +68,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${inter.variable} ${poppins.variable} ${caveat.variable}`}>
+    <html lang="fr" data-scroll-behavior="smooth" className={`${inter.variable} ${poppins.variable} ${caveat.variable}`}>
       <body className="antialiased">
         <JsonLd data={[organizationSchema(), websiteSchema(), ...foundersSchema()]} />
         <Navbar />
         <main>{children}</main>
         <Footer />
         {/* Vercel Web Analytics : sans cookie, à activer dans le tableau de bord Vercel (onglet Analytics). */}
-        <Analytics />
+        <Audience />
         {/* Chatbot Causerie (bulle flottante). Apparence et connaissances se règlent sur dashboard.causeriebot.com, pas ici. */}
         <Script
           src="https://dashboard.causeriebot.com/widget.js"

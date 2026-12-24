@@ -35,3 +35,9 @@
 [2026-12-22] | Le bouton d'appel de la barre mobile était recouvert par la bulle de chat Causerie, sur le site en ligne aussi | La bulle occupe le coin bas droit : ne rien placer de cliquable dessous, et faire les captures mobiles avec le chat chargé.
 
 [2026-12-22] | Le programme de maths de Seconde et de Première a changé à la rentrée 2026 (BO n° 14 du 2 avril 2026), celui de Terminale change à la rentrée 2027 | Avant d'écrire sur un programme, une date ou un coefficient, vérifier education.gouv.fr ou Onisep. À la rentrée 2027, réviser /cours-maths-terminale (src/lib/level-pages.ts).
+
+[2026-12-24] | Sur mobile, la copie du diagnostic s'ouvrait 400 px trop bas : Next 16 ne remonte pas en haut quand seuls les paramètres d'adresse changent, et ne coupe plus le défilement doux du site entre deux pages | `data-scroll-behavior="smooth"` sur `<html>`, et remonter soi-même en haut quand l'écran change par paramètre (`Diagnostic.tsx`). Tester chaque passage d'écran en partant du milieu de la page, en 375 px.
+
+[2026-12-24] | Un trait SVG animé avec `pathLength` et `vector-effect: non-scaling-stroke` s'arrête à mi-chemin dès qu'il est étiré ; et un élément entièrement masqué par `clip-path` n'est pas toujours vu par `whileInView` | Dévoiler avec `clip-path`, et poser `whileInView` sur un parent non masqué (`Stylo.tsx`).
+
+[2026-12-24] | Les réponses du diagnostic sont dans l'adresse, que Vercel Analytics lit | Toute donnée mise dans une adresse doit être retirée de la mesure d'audience (`Audience.tsx`).

@@ -20,6 +20,7 @@ const sections = [
     title: "2. Quelles données collectons-nous ?",
     body: [
       "Lorsque vous remplissez le formulaire de réservation, nous collectons : votre prénom, votre numéro de téléphone, votre adresse email, le niveau scolaire de l'élève et, si vous le précisez, vos objectifs.",
+      "Les réponses au diagnostic de maths ne sont pas enregistrées : elles restent dans l'adresse de la page. Si vous réservez depuis le diagnostic, son résumé (notions acquises et à reprendre, ou estimation) est joint à votre demande.",
       "Le site ne dépose aucun cookie de suivi ou de publicité et n'utilise aucun outil d'analyse d'audience. Aucune donnée de navigation n'est collectée.",
     ],
   },

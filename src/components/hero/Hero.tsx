@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Timer } from "lucide-react";
 import CourbeInteractive from "./CourbeInteractive";
 import HandUnderline from "@/components/ui/HandUnderline";
 import { stats } from "@/lib/stats";
@@ -23,13 +23,17 @@ export default function Hero() {
             Cours particuliers de maths, du collège à la prépa, avec des profs issus des grandes
             écoles. À Lyon, Lille, Paris et en visio, dès {stats.prixDepart}&nbsp;€/h.
           </p>
-          <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link href="#reserver" className="btn-primary group px-7 py-4 text-base sm:text-lg">
+          <div className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-4">
+            <Link href="#reserver" className="btn-primary group px-6 py-4 text-base sm:text-lg">
               Réserver ma 1ère heure offerte
               <ArrowRight size={20} className="transition-transform group-hover:translate-x-1" />
             </Link>
-            <Link href="#profs" className="font-semibold text-ink underline decoration-coral decoration-2 underline-offset-8 hover:text-coral-deep">
-              Voir les profs
+            <Link href="/diagnostic" className="font-semibold text-ink underline decoration-coral decoration-2 underline-offset-8 hover:text-coral-deep">
+              Trouver ce qui me bloque
+            </Link>
+            <Link href="/diagnostic?pour=urgence" className="inline-flex items-center gap-2 font-semibold text-ink underline decoration-ink/30 decoration-2 underline-offset-8 hover:text-coral-deep hover:decoration-coral">
+              <Timer size={18} aria-hidden="true" className="flex-shrink-0 text-coral-dark" />
+              Contrôle dans moins de 48&nbsp;h&nbsp;?
             </Link>
           </div>
           <dl className="flex gap-x-8 gap-y-3 sm:gap-x-10">

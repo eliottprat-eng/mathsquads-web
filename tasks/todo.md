@@ -1,3 +1,26 @@
+# Diagnostic (branche parcours-reservation, 2026-12-24)
+
+Spec validée par Marin le 2026-12-24. Remplace le défi du jour. Rien en ligne sans son ok.
+
+Critères communs : aucun chiffre inventé (ni compatibilité, ni note promise) ; résultat sans donner son mail ;
+seuls les profs actifs au CRM sont proposés ; clavier, 375 px et mouvement réduit ; envoi du formulaire inchangé.
+
+- [x] 1. Questions : 5 classes x 6 notions, chaque mauvaise réponse nomme une erreur précise
+- [x] 1-vérif. node scripts/check-diagnostic.mts : résultats recalculés, erreurs types recalculées
+- [x] 2. Parcours élève : 6 questions, copie corrigée, plan de la 1ère heure, prof, lien pour les parents
+- [x] 2-vérif. parcours joué, lien rouvert, lien abîmé
+- [x] 3. Parcours parent : notes, échéance, rythme, budget sur lib/pricing.ts
+- [x] 3-vérif. budget recalculé à la main, objectif irréaliste
+- [x] 4. Parcours urgence : temps restant, plan de révision, appel ou SMS
+- [x] 4-vérif. ce soir, 23 h, après-demain
+- [x] 5. Accueil, menu, pied de page, sitemap, llms.txt, confidentialité
+- [x] 6. Réservation : diagnostic joint à la demande
+- [x] 6-vérif. contenu envoyé intercepté, aucun vrai mail
+- [x] 7. Check final : build, lint, 1440 et 375, clavier
+- [x] 8. Mise en ligne : ok de Marin le 2026-12-24
+
+---
+
 # Refonte 2027 : « le site est un cours » (branche refonte-2027, 2026-12-22)
 
 Idée : le visiteur comprend une vraie notion en quelques secondes, puis réserve. Identité inchangée

@@ -11,7 +11,8 @@ const routes: {
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   priority: number;
 }[] = [
-  { path: "/", lastModified: "2026-11-30", changeFrequency: "weekly", priority: 1 },
+  { path: "/", lastModified: "2026-12-24", changeFrequency: "weekly", priority: 1 },
+  { path: "/diagnostic", lastModified: "2026-12-24", changeFrequency: "monthly", priority: 0.9 },
   { path: "/cours-maths-en-ligne-lyon", lastModified: "2026-08-14", changeFrequency: "weekly", priority: 0.9 },
   { path: "/cours-maths-lyon", lastModified: "2026-12-21", changeFrequency: "monthly", priority: 0.9 },
   { path: "/cours-maths-paris", lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.8 },

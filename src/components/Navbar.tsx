@@ -8,6 +8,7 @@ import { Menu, X, ChevronDown, BookOpen, Target, Trophy } from "lucide-react";
 
 const links = [
   { href: "/", label: "Accueil" },
+  { href: "/diagnostic", label: "Diagnostic" },
   { href: "/profs", label: "Vos Profs" },
   {
     label: "Niveaux",

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import BookingForm from "@/components/pricing/BookingForm";
 import Choix from "./Choix";
-import { pricingByPlace } from "@/lib/pricing";
+import { lieux, pricingByPlace } from "@/lib/pricing";
 import { cities } from "@/lib/profs";
 import { teamProfs } from "@/lib/featured-profs";
 import { valider } from "@/lib/copie";
@@ -16,12 +16,6 @@ const niveaux = [
   { label: "Prépa", tarif: "CPGE / Post-bac", form: "Prépa (CPGE)" },
   { label: "Post-bac", tarif: "CPGE / Post-bac", form: "Post-bac" },
 ];
-const lieux = [
-  { label: "En visio", grille: "Partout en France", ville: null },
-  { label: "Lyon", grille: "Lyon & Lille", ville: "Lyon" },
-  { label: "Lille", grille: "Lyon & Lille", ville: "Lille" },
-  { label: "Paris", grille: "Paris", ville: "Paris" },
-] as const;
 
 const suite = [
   "On te rappelle sous 24 h pour comprendre où ça bloque.",

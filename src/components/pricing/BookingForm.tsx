@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, CheckCircle, User, Mail, Phone, GraduationCap, MapPin, Video, AlertCircle } from "lucide-react";
+import { Send, CheckCircle, User, Mail, Phone, GraduationCap, MapPin, Video, AlertCircle, Paperclip } from "lucide-react";
 import { track } from "@vercel/analytics";
 import ChampPiege, { estUnRobot } from "@/components/forms/ChampPiege";
 import { sendBookingRequest, CONTACT_EMAIL, type BookingRequest } from "@/services/booking";
@@ -20,13 +20,28 @@ const initialData: BookingRequest = {
 const niveaux = ["Collège", "Lycée", "Prépa (CPGE)", "Post-bac", "Autre"];
 const formats = ["Visio (partout en France)", "Présentiel", "Peu importe"];
 
-/** `defaults` préremplit le formulaire (accueil) ; ce que l'élève saisit a toujours priorité. */
-export default function BookingForm({ defaults }: { defaults?: Partial<BookingRequest> }) {
+interface Props {
+  /** Préremplit le formulaire ; ce que l'élève saisit a toujours priorité. */
+  defaults?: Partial<BookingRequest>;
+  /** Résultat du diagnostic, ajouté aux objectifs dans la demande envoyée. */
+  pieceJointe?: { label: string; texte: string };
+  /** Vouvoiement, quand c'est un parent qui remplit. */
+  vous?: boolean;
+  /** « aujourd'hui », « demain » : remplace « sous 24h ». */
+  delai?: string;
+  /** Moment du contrôle, signalé dans l'objet du mail. */
+  urgence?: string;
+}
+
+export default function BookingForm({ defaults, pieceJointe, vous = false, delai = "sous 24h", urgence }: Props) {
+  const t = (tu: string, vousTexte: string) => (vous ? vousTexte : tu);
   const [saisie, setSaisie] = useState<Partial<BookingRequest>>({});
   const form: BookingRequest = { ...initialData, ...defaults, ...saisie };
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
+
+  const demande = { ...form, objectifs: [form.objectifs, pieceJointe?.texte].filter(Boolean).join(" | ") };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setSaisie((s) => ({ ...s, [e.target.name]: e.target.value }));
@@ -38,9 +53,9 @@ export default function BookingForm({ defaults }: { defaults?: Partial<BookingRe
     setLoading(true);
     setError(false);
     try {
-      await sendBookingRequest(form);
+      await sendBookingRequest(demande, urgence);
       // Conversion : demande réellement transmise (après validation FormSubmit).
-      track("reservation", { niveau: form.niveau, format: form.format, ville: form.ville });
+      track("reservation", { niveau: form.niveau, format: form.format, ville: form.ville, diagnostic: !!pieceJointe });
       setSubmitted(true);
     } catch {
       setError(true);
@@ -58,7 +73,7 @@ export default function BookingForm({ defaults }: { defaults?: Partial<BookingRe
   const mailtoFallback = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
     `Demande de cours : ${form.prenom}`
   )}&body=${encodeURIComponent(
-    `Prénom : ${form.prenom}\nTéléphone : ${form.telephone}\nEmail : ${form.email}\nNiveau : ${form.niveau}\nVille : ${form.ville}\nFormat : ${form.format}\nObjectifs : ${form.objectifs || "Non précisé"}`
+    `Prénom : ${form.prenom}\nTéléphone : ${form.telephone}\nEmail : ${form.email}\nNiveau : ${form.niveau}\nVille : ${form.ville}\nFormat : ${form.format}\nObjectifs : ${demande.objectifs || "Non précisé"}`
   )}`;
 
   return (
@@ -84,18 +99,18 @@ export default function BookingForm({ defaults }: { defaults?: Partial<BookingRe
                 Demande envoyée !
               </h3>
               <p className="text-ink/70 max-w-sm mx-auto">
-                On te rappelle sous 24h pour organiser ton premier cours gratuit
-                avec le prof le plus adapté à ton niveau.
+                {t("On te rappelle", "On vous rappelle")} {delai} pour organiser {t("ton", "le")} premier cours gratuit
+                avec le prof le plus adapté{t(" à ton niveau", "")}.
               </p>
             </motion.div>
           ) : (
             <motion.form key="form" onSubmit={handleSubmit} initial={{ opacity: 1 }} exit={{ opacity: 0 }}>
               <ChampPiege />
               <h3 className="font-display font-bold text-2xl text-ink mb-2">
-                Réserver ma 1ère heure gratuite
+                {t("Réserver ma 1ère heure gratuite", "Réserver la 1ère heure gratuite")}
               </h3>
               <p className="text-ink/70 text-sm mb-8">
-                30 secondes à remplir. On te rappelle sous 24h, sans engagement.
+                30 secondes à remplir. {t("On te rappelle", "On vous rappelle")} {delai}, sans engagement.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
@@ -160,15 +175,22 @@ export default function BookingForm({ defaults }: { defaults?: Partial<BookingRe
                   rows={2} className={`${inputCls} resize-none`} />
               </div>
 
+              {pieceJointe && (
+                <p className="mb-6 flex items-center gap-2.5 rounded-xl bg-sage-50 px-4 py-3 text-sm font-semibold text-ink">
+                  <Paperclip size={16} className="flex-shrink-0 text-sage" aria-hidden="true" />
+                  {pieceJointe.label}
+                </p>
+              )}
+
               {error && (
                 <div className="flex items-start gap-2.5 mb-6 p-4 rounded-xl bg-coral/10 border border-coral/25 text-sm text-ink/75">
                   <AlertCircle size={17} className="text-coral flex-shrink-0 mt-0.5" />
                   <span>
-                    L&apos;envoi a échoué. Réessaie, ou{" "}
+                    L&apos;envoi a échoué. {t("Réessaie", "Réessayez")}, ou{" "}
                     <a href={mailtoFallback} className="font-semibold text-coral-dark underline underline-offset-2">
-                      envoie-nous ta demande par mail
+                      {t("envoie-nous ta demande par mail", "envoyez-nous votre demande par mail")}
                     </a>{" "}
-                    (elle est déjà pré-remplie), ou appelle le{" "}
+                    (elle est déjà pré-remplie), ou {t("appelle", "appelez")} le{" "}
                     <a href="tel:0783535772" className="font-semibold text-coral-dark">07 83 53 57 72</a>.
                   </span>
                 </div>
@@ -184,17 +206,17 @@ export default function BookingForm({ defaults }: { defaults?: Partial<BookingRe
                 ) : (
                   <>
                     <Send size={16} />
-                    Réserver ma 1ère heure gratuite
+                    {t("Réserver ma 1ère heure gratuite", "Réserver la 1ère heure gratuite")}
                   </>
                 )}
               </motion.button>
 
               <p className="text-center text-xs text-ink/70 mt-4">
-                Gratuit · Sans engagement · Tu préfères parler à quelqu&apos;un ?{" "}
+                Gratuit · Sans engagement · {t("Tu préfères", "Vous préférez")} parler à quelqu&apos;un ?{" "}
                 <a href="tel:0783535772" className="text-coral-dark font-medium">07 83 53 57 72</a>
               </p>
               <p className="text-center text-xs text-ink/70 mt-2">
-                En envoyant ce formulaire, tu acceptes nos{" "}
+                En envoyant ce formulaire, {t("tu acceptes", "vous acceptez")} nos{" "}
                 <a href="/cgu" className="underline underline-offset-2 hover:text-ink/70">CGU</a> et notre{" "}
                 <a href="/confidentialite" className="underline underline-offset-2 hover:text-ink/70">politique de confidentialité</a>.
               </p>

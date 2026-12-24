@@ -14,6 +14,7 @@ const navLinks = [
 const resourceLinks = [
   { href: "/tarifs#booking", label: "Réserver un cours" },
   { href: "/tarifs", label: "1ère heure gratuite" },
+  { href: "/diagnostic", label: "Diagnostic de maths gratuit" },
   { href: "/cours-maths-lyon", label: "Cours de maths à Lyon" },
   { href: "/cours-maths-paris", label: "Cours de maths à Paris" },
   { href: "/cours-maths-lille", label: "Cours de maths à Lille" },

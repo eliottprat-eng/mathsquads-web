@@ -68,3 +68,11 @@ export const pricingByPlace = (place: "Lyon & Lille" | "Paris" | "Partout en Fra
 /** Prix de départ d'un niveau, toutes formules confondues (ex. « Lycée » → 20). */
 export const minPrice = (level: string) =>
   Math.min(...pricing.flatMap((f) => f.tiers.filter((t) => t.level === level).map((t) => t.price)));
+
+/** Lieux proposés à la réservation, et la grille qui s'y applique. */
+export const lieux = [
+  { label: "En visio", grille: "Partout en France", ville: null },
+  { label: "Lyon", grille: "Lyon & Lille", ville: "Lyon" },
+  { label: "Lille", grille: "Lyon & Lille", ville: "Lille" },
+  { label: "Paris", grille: "Paris", ville: "Paris" },
+] as const;

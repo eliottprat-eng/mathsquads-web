@@ -8,7 +8,7 @@ import DeclicSection from "@/components/accueil/DeclicSection";
 import DefinitionSection from "@/components/sections/DefinitionSection";
 import ProfsSection from "@/components/accueil/ProfsSection";
 import ResultatsSection from "@/components/accueil/ResultatsSection";
-import DefiSection from "@/components/accueil/DefiSection";
+import DiagnosticSection from "@/components/accueil/DiagnosticSection";
 import PremierCoursSection from "@/components/accueil/PremierCoursSection";
 import TarifsTable from "@/components/accueil/TarifsTable";
 import CopieNote from "@/components/accueil/CopieNote";
@@ -49,7 +49,7 @@ export default function HomePage() {
       <DefinitionSection />
       <ProfsSection />
       <ResultatsSection />
-      <DefiSection />
+      <DiagnosticSection />
       <PremierCoursSection />
       <TarifsTable />
       <FAQSection bg="bg-cream-soft" large />

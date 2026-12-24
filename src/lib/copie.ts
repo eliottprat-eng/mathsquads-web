@@ -10,7 +10,7 @@ import { track } from "@vercel/analytics";
 export const exercices = [
   { id: "courbe", label: "Trouver le sommet de la courbe" },
   { id: "declic", label: "Voir d'où vient le 2ab" },
-  { id: "defi", label: "Répondre au défi du jour" },
+  { id: "diagnostic", label: "Faire le diagnostic" },
   { id: "reserver", label: "Composer ton premier cours" },
 ] as const;
 

@@ -75,9 +75,10 @@ async function sendContact(
   }
 }
 
-export function sendBookingRequest(data: BookingRequest): Promise<void> {
+/** `urgence` : moment du contrôle (« demain matin »), ajouté à l'objet du mail. */
+export function sendBookingRequest(data: BookingRequest, urgence?: string): Promise<void> {
   return sendContact(
-    `Nouvelle demande de cours : ${data.prenom} (${data.niveau}, ${data.ville}, ${data.format})`,
+    `Nouvelle demande de cours : ${data.prenom} (${data.niveau}, ${data.ville}, ${data.format})${urgence ? `, URGENT contrôle ${urgence}` : ""}`,
     {
       Prénom: data.prenom,
       Téléphone: data.telephone,
