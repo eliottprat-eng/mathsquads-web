@@ -60,8 +60,8 @@ Tous les cours particuliers n'y donnent donc pas droit. Vérifiez ce point avec 
 MathSquads propose des étudiants de grandes écoles, avec une première heure offerte. Les tarifs, à l'heure, dépendent du niveau et du lieu :
 
 - en visio, partout en France : 20 € au collège, 20 € au lycée, 25 € en prépa et post-bac ;
-- en présentiel à Lyon et à Lille : 20 €, 25 € et 30 € ;
-- en présentiel à Paris : 25 €, 30 € et 35 €.
+- en présentiel à [Lyon](/cours-maths-lyon) et à [Lille](/cours-maths-lille) : 20 €, 25 € et 30 € ;
+- en présentiel à [Paris](/cours-maths-paris) : 25 €, 30 € et 35 €.
 
 Ces cours n'ouvrent pas droit au crédit d'impôt, mais les prix sont déjà bas. Tous les détails sont sur la [page des tarifs](/tarifs).
 

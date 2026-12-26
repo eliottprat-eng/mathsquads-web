@@ -42,6 +42,8 @@ L'épreuve prévoit aussi un oral de contrôle de 20 minutes, après 20 minutes 
 3. **Rédiger ses justifications.** Prendre l'habitude d'écrire une phrase qui annonce ce que l'on calcule et une phrase qui conclut. C'est ce qui rapporte les 2 points de rédaction, et souvent des points de raisonnement en plus.
 4. **Repérer tôt les lacunes de seconde.** Une partie des automatismes relève du programme de seconde. Un élève qui bloque sur les fractions ou les puissances en décembre a le temps de les reprendre, à condition de commencer maintenant.
 
+Pour être accompagné jusqu'à l'épreuve, voyez nos [cours particuliers de maths en Première](/cours-maths-premiere) : dès 20 € l'heure en visio, première heure offerte ([tous les tarifs](/tarifs)).
+
 ## Pourquoi cette épreuve compte
 
 Avec un coefficient 2, l'épreuve pèse moins lourd que la spécialité maths de terminale. Mais elle concerne aussi les élèves qui n'ont pas choisi la spécialité maths, pour qui c'est la seule épreuve écrite de mathématiques du bac. Le ministère la présente comme une façon d'attester un niveau de maths utile pour les études supérieures, quel que soit le parcours choisi.

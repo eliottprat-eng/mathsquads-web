@@ -5,7 +5,7 @@ import HandUnderline from "@/components/ui/HandUnderline";
 import AvatarStack from "@/components/ui/AvatarStack";
 import PricingCard from "@/components/pricing/PricingCard";
 import BookingForm from "@/components/pricing/BookingForm";
-import { pricing } from "@/lib/pricing";
+import { pricing, pricingByPlace } from "@/lib/pricing";
 import { site } from "@/lib/site";
 
 const guarantees = [
@@ -21,6 +21,21 @@ const nextSteps = [
   "On te propose le prof adapté et ta 1ère heure, offerte.",
 ];
 
+const lycee = (place: Parameters<typeof pricingByPlace>[0]) =>
+  pricingByPlace(place).tiers.find((t) => t.level === "Lycée")!.price;
+
+// Prix du marché relevés le 26/12/2026 sur la page « Quel tarif pour des cours particuliers
+// de maths » de Cours Legendre (lycée, à domicile). À revérifier à chaque rentrée.
+const HEURES = 30;
+const comparaison = [
+  { qui: "MathSquads en visio", heure: lycee("Partout en France") },
+  { qui: "MathSquads à domicile, Lyon et Lille", heure: lycee("Lyon & Lille") },
+  { qui: "MathSquads à domicile, Paris", heure: lycee("Paris") },
+  { qui: "Grand organisme national à domicile, après crédit d'impôt", heure: 35.5 },
+];
+const euros = (n: number) =>
+  `${n.toLocaleString("fr-FR", { minimumFractionDigits: n % 1 ? 2 : 0 })}\u00a0€`;
+
 const linkCls = "underline underline-offset-4 decoration-ink/25 hover:decoration-coral";
 
 export default function TarifsPage() {
@@ -30,13 +45,13 @@ export default function TarifsPage() {
         eyebrow="Tarifs"
         title={
           <>
-            Des tarifs <HandUnderline after=",">clairs</HandUnderline> à l&apos;heure.
+            Tarifs des cours particuliers de maths, <HandUnderline after=".">à l&apos;heure</HandUnderline>
           </>
         }
         lead={
           <p>
-            Pas d&apos;abonnement ni de frais cachés : tu paies à la séance et tu arrêtes quand tu veux.
-            Dès 20&nbsp;€/h, et la première heure est offerte.
+            Un cours particulier de maths coûte de 20 à 35&nbsp;€ l&apos;heure chez MathSquads, selon ton niveau et
+            le lieu, et dès 20&nbsp;€ en visio. La première heure est offerte, sans abonnement ni frais cachés.
           </p>
         }
       >
@@ -81,6 +96,53 @@ export default function TarifsPage() {
               <Link href="/cours-maths-paris" className={linkCls}>Cours de maths à Paris</Link>
               <Link href="/cours-maths-lille" className={linkCls}>Cours de maths à Lille</Link>
             </nav>
+          </div>
+        </div>
+      </section>
+
+      {/* Prix du marché */}
+      <section className="pb-20 bg-cream">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-[0.85fr_1.15fr] gap-8 lg:gap-12 items-start">
+          <div>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl text-ink leading-tight mb-4">
+              Combien coûte un cours de maths ailleurs ?
+            </h2>
+            <p className="text-ink/70 leading-relaxed mb-4">
+              Pour un lycéen à domicile, un prof indépendant demande en général de 28 à 48&nbsp;€ l&apos;heure. Un
+              grand organisme national affiche 71&nbsp;€, soit 35,50&nbsp;€ après crédit d&apos;impôt. Nos cours
+              n&apos;ouvrent pas droit au crédit d&apos;impôt : le prix affiché est celui que tu paies.
+            </p>
+            <p className="text-ink/70 leading-relaxed">
+              Pour aller plus loin :{" "}
+              <Link href="/actualites/combien-coute-cours-particulier-maths-2027" className={linkCls}>
+                combien coûte un cours particulier de maths
+              </Link>
+              .
+            </p>
+          </div>
+          <div className="rounded-3xl bg-white border border-ink/10 px-5 sm:px-7 py-5">
+            <table className="w-full text-left text-ink">
+              <caption className="text-left text-sm text-ink/70 pb-3">
+                Exemple pour un élève de lycée, {HEURES} heures dans l&apos;année
+              </caption>
+              <thead>
+                <tr className="text-sm text-ink/70 border-b border-ink/10">
+                  <th scope="col" className="py-2 pr-3 font-medium">Cours</th>
+                  <th scope="col" className="py-2 px-2 font-medium text-right">L&apos;heure</th>
+                  <th scope="col" className="py-2 pl-2 font-medium text-right">L&apos;année</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparaison.map((c) => (
+                  <tr key={c.qui} className="border-b border-ink/10 last:border-0">
+                    <th scope="row" className="py-3 pr-3 font-normal leading-snug">{c.qui}</th>
+                    <td className="py-3 px-2 text-right whitespace-nowrap">{euros(c.heure)}</td>
+                    <td className="py-3 pl-2 text-right whitespace-nowrap font-semibold">{euros(c.heure * HEURES)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="text-sm text-ink/70 pt-3">Prix du marché relevés en décembre 2026.</p>
           </div>
         </div>
       </section>

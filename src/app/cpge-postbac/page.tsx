@@ -63,7 +63,7 @@ export default function CPGEPostBacPage() {
         eyebrow="CPGE & Post-bac"
         title={
           <>
-            Viser les <HandUnderline>concours</HandUnderline> les plus exigeants.
+            Cours de maths en <HandUnderline after=",">prépa</HandUnderline> pour viser les concours.
           </>
         }
         lead={
