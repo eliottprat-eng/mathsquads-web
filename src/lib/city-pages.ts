@@ -30,7 +30,7 @@ export interface CityPageData {
   levelsIntro: string;
   levels: { label: string; text: string }[];
   /** Détail par classe : remplace la liste `levels` quand il est renseigné. */
-  levelGuides?: { title: string; text: string; link?: { href: string; label: string } }[];
+  levelGuides?: { title: string; text: string; more?: string[]; link?: { href: string; label: string } }[];
   onsiteTiers: PriceTier[];
   onlineTiers: PriceTier[];
   faqHeading: string;
@@ -54,8 +54,8 @@ export const parisPage: CityPageData = {
   heroText:
     "Des profs de grandes écoles pour progresser en maths, chez vous à Paris ou en visio. Du collège à la prépa, dès 25€/h en présentiel et 20€/h en visio.",
   datePublished: "2026-10-02",
-  dateModified: "2026-12-20",
-  dateModifiedDisplay: "20 décembre 2026",
+  dateModified: "2026-12-26",
+  dateModifiedDisplay: "26 décembre 2026",
   sections: [
     {
       title: "Un prof de maths à domicile à Paris, ou en visio",
@@ -127,6 +127,15 @@ export const parisPage: CityPageData = {
     {
       title: "Cours de maths en Seconde à Paris",
       text: "C'est l'année où beaucoup d'élèves voient leurs notes baisser : le rythme accélère et on attend un raisonnement rédigé, pas seulement un résultat. On travaille les fonctions, les vecteurs, les probabilités et la méthode, pour choisir ensuite ses spécialités en connaissance de cause.",
+      more: [
+        "Un cours de maths de Seconde à Paris coûte 30€/h à domicile et 20€/h en visio, et la première heure est offerte. Une heure par semaine convient à la plupart des élèves : on revoit le chapitre en cours, l'élève refait seul un exercice donné au lycée, puis on corrige ensemble la rédaction.",
+        "Un nouveau programme s'applique depuis la rentrée 2026. Les probabilités conditionnelles et les arbres, vus en Première jusqu'ici, arrivent dès la Seconde : les cours et les annales d'un grand frère ou d'une grande sœur ne suffisent plus.",
+        "Vient ensuite le choix des spécialités. Le prof vous dit franchement si l'élève peut suivre la spécialité maths, et ce qu'il doit rattraper avant d'entrer en Première.",
+      ],
+      link: {
+        href: "/cours-maths-seconde",
+        label: "Le programme de maths de Seconde en détail",
+      },
     },
     {
       title: "Cours de maths en Première à Paris",
@@ -139,6 +148,11 @@ export const parisPage: CityPageData = {
     {
       title: "Cours de maths en Terminale à Paris : spé maths, expertes, complémentaires",
       text: "En spécialité maths : suites, limites, dérivation, intégrales, géométrie dans l'espace et probabilités, avec des exercices type Bac corrigés ensemble et la préparation du Grand Oral. En maths expertes : nombres complexes, arithmétique, matrices. En maths complémentaires : les notions utiles pour la suite d'études visée.",
+      more: [
+        "Un cours de maths de Terminale à Paris coûte 30€/h à domicile et 20€/h en visio, et la première heure est offerte. Nos profs parisiens sont passés par la classe préparatoire : ils connaissent le niveau attendu après le bac, pas seulement celui de l'épreuve.",
+        "L'épreuve de spécialité a lieu les 16 et 17 juin 2027 : 4 heures, coefficient 16. Les notes des deux premiers trimestres comptent aussi pour Parcoursup. On consolide donc les chapitres de l'automne pendant l'hiver, puis on passe aux sujets complets au printemps.",
+        "Les maths expertes ajoutent 3 heures par semaine à la spécialité. Pour un élève qui vise une prépa scientifique, on travaille les deux, avec une priorité : la spécialité, qui compte davantage dans le dossier.",
+      ],
       link: {
         href: "/actualites/parcoursup-2027-calendrier-nouveautes-ouverture-17-decembre",
         label: "Le calendrier Parcoursup 2027",
@@ -176,6 +190,14 @@ export const parisPage: CityPageData = {
     {
       q: "Proposez-vous des cours de maths expertes en Terminale à Paris ?",
       a: "Oui. Nos profs accompagnent les élèves de Terminale en spécialité maths, en maths expertes et en maths complémentaires, à domicile à Paris (30€/h) ou en visio (20€/h).",
+    },
+    {
+      q: "Comment trouver un prof de maths pour un élève de Seconde à Paris ?",
+      a: "Indiquez la classe, le lycée et ce qui bloque dans le formulaire de réservation. Nous vous rappelons sous 24 h et vous proposons un prof, à domicile à Paris (30€/h) ou en visio (20€/h). La première heure est offerte : elle sert à vérifier que le prof convient à l'élève.",
+    },
+    {
+      q: "Quand commencer les cours de maths en Terminale à Paris ?",
+      a: "Dès qu'un chapitre ne passe plus, sans attendre le printemps. Les notes des deux premiers trimestres comptent pour Parcoursup et l'épreuve de spécialité a lieu les 16 et 17 juin 2027. Un travail régulier commencé en janvier laisse près de cinq mois avant l'épreuve.",
     },
     {
       q: "La première heure est-elle vraiment gratuite ?",

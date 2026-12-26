@@ -106,6 +106,11 @@ export default function CityPage({ data }: { data: CityPageData }) {
                   <div key={g.title}>
                     <h3 className="font-display font-bold text-xl text-ink mb-2">{g.title}</h3>
                     <p>{g.text}</p>
+                    {g.more?.map((t) => (
+                      <p key={t} className="mt-3">
+                        {t}
+                      </p>
+                    ))}
                     {g.link && (
                       <Link href={g.link.href} className="mt-2 inline-block text-coral-deep hover:underline">
                         {g.link.label}

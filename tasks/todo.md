@@ -170,3 +170,11 @@ Critères : (1) /cours-maths-paris et /cours-maths-lille avec metadata + JSON-LD
 
 - [ ] FINAL. Push main (fetch + rebase), URL live en 200, demander l'indexation dans Search Console
 - [ ] REQS. Relire la demande d'origine : pages villes + niveau + page tarifs claire. Signaler ce qui n'est pas couvert
+
+# SEO : Paris seconde/terminale, liens du robot, relevé du lundi (2026-12-26)
+- [x] 1. Étoffer Seconde et Terminale sur /cours-maths-paris (pas de nouvelle page)
+- [ ] 1-vérif. Build, rendu mobile, texte présent en production
+- [ ] 2. Robot d'articles : liens vers les pages par niveau et /cours-maths-lyon
+- [ ] 2-vérif. Relire la consigne enregistrée
+- [ ] 3. Relevé Search Console chaque lundi, Mac éteint, lu par le robot d'articles
+- [ ] 3-vérif. Un vrai passage, chiffres comparés à la Search Console

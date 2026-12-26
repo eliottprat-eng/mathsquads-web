@@ -15,7 +15,7 @@ const routes: {
   { path: "/diagnostic", lastModified: "2026-12-24", changeFrequency: "monthly", priority: 0.9 },
   { path: "/cours-maths-en-ligne-lyon", lastModified: "2026-08-14", changeFrequency: "weekly", priority: 0.9 },
   { path: "/cours-maths-lyon", lastModified: "2026-12-21", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/cours-maths-paris", lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/cours-maths-paris", lastModified: "2026-12-26", changeFrequency: "monthly", priority: 0.8 },
   { path: "/cours-maths-lille", lastModified: "2026-12-21", changeFrequency: "monthly", priority: 0.8 },
   { path: "/cours-maths-colombes", lastModified: "2026-12-21", changeFrequency: "monthly", priority: 0.8 },
   { path: "/cours-maths-seconde", lastModified: "2026-12-22", changeFrequency: "monthly", priority: 0.8 },
