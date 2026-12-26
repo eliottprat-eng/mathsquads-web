@@ -34,6 +34,8 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // Preuve pour Trustpilot que le domaine est à nous.
+  other: { "trustpilot-one-time-domain-verification-id": "813f44f3-a1bb-4af5-82a2-e9c2a61f5fc2" },
   title: {
     default: "MathSquads — Cours particuliers de maths dès 20€/h",
     template: "%s | MathSquads",
