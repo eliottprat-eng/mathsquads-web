@@ -198,11 +198,14 @@ export default function BookingForm({ defaults, pieceJointe, vous = false, delai
 
               <motion.button type="submit" disabled={loading} className="w-full btn-primary text-base" whileTap={{ scale: 0.98 }}>
                 {loading ? (
-                  <motion.div
-                    className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full"
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
-                  />
+                  <>
+                    <motion.div
+                      className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full"
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+                    />
+                    Envoi en cours, {t("garde", "gardez")} la page ouverte
+                  </>
                 ) : (
                   <>
                     <Send size={16} />

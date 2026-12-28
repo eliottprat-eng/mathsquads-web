@@ -128,11 +128,14 @@ export default function TeacherApplicationForm() {
             whileTap={{ scale: 0.98 }}
           >
             {loading ? (
-              <motion.div
-                className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
-              />
+              <>
+                <motion.div
+                  className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+                />
+                Envoi en cours, garde la page ouverte
+              </>
             ) : (
               <>
                 <Send size={14} />

@@ -14,11 +14,18 @@
 // 3. Resend a été écarté : il exige un MX sur un sous-domaine, or le DNS de
 //    mathsquads.com est chez Wix, qui ne gère les MX que sur le domaine
 //    racine. Y revenir supposerait de migrer le DNS (Cloudflare/Vercel).
+//
+// 4. FormSubmit se fige par vagues de 30 s environ (mesuré le 28/12/2026 :
+//    3 appels sur 9 sans réponse en 15 s, 3 autres en 14 s). D'où l'attente
+//    longue et les nouveaux essais. Un essai abandonné peut quand même être
+//    arrivé : le CRM signale les doublons et la bienvenue ne part qu'une fois.
 
 export const CONTACT_EMAIL = "lamathsquad@gmail.com";
 
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
-const TIMEOUT_MS = 15_000;
+const TIMEOUT_MS = 30_000;
+const ESSAIS = 3;
+const PAUSE_MS = 2_000;
 
 export interface BookingRequest {
   prenom: string;
@@ -39,11 +46,18 @@ export interface TeacherApplication {
   motivation: string;
 }
 
-async function sendContact(
-  subject: string,
-  fields: Record<string, string>,
-  replyTo: string
-): Promise<void> {
+async function sendContact(subject: string, fields: Record<string, string>, replyTo: string): Promise<void> {
+  for (let essai = 1; ; essai++) {
+    try {
+      return await envoyer(subject, fields, replyTo);
+    } catch (e) {
+      if (essai === ESSAIS) throw e;
+      await new Promise((r) => setTimeout(r, PAUSE_MS));
+    }
+  }
+}
+
+async function envoyer(subject: string, fields: Record<string, string>, replyTo: string): Promise<void> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
