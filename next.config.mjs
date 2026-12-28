@@ -13,7 +13,7 @@ const csp = [
   "img-src 'self' data: blob: https:",
   `font-src 'self' data: ${CAUSERIE}`,
   `media-src 'self' blob: ${CAUSERIE}`,
-  `connect-src 'self' https://formsubmit.co ${CAUSERIE}${isDev ? " ws:" : ""}`,
+  `connect-src 'self' https://script.google.com https://script.googleusercontent.com https://formsubmit.co ${CAUSERIE}${isDev ? " ws:" : ""}`,
   "frame-src 'none'",
   "frame-ancestors 'none'",
   "object-src 'none'",

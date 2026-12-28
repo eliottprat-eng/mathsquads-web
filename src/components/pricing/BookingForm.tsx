@@ -54,7 +54,7 @@ export default function BookingForm({ defaults, pieceJointe, vous = false, delai
     setError(false);
     try {
       await sendBookingRequest(demande, urgence);
-      // Conversion : demande réellement transmise (après validation FormSubmit).
+      // Conversion : demande réellement transmise (confirmée par le service d'envoi).
       track("reservation", { niveau: form.niveau, format: form.format, ville: form.ville, diagnostic: !!pieceJointe });
       setSubmitted(true);
     } catch {
@@ -68,7 +68,7 @@ export default function BookingForm({ defaults, pieceJointe, vous = false, delai
     "w-full bg-ink/[0.03] border border-ink/10 rounded-xl px-4 py-3 text-ink placeholder-ink/55 focus:outline-none focus:border-coral/50 focus:bg-white transition-all duration-200 text-sm";
   const labelCls = "block text-sm font-semibold text-ink/80 mb-1.5";
 
-  // Filet de sécurité : si FormSubmit tombe, l'élève envoie sa demande
+  // Filet de sécurité : si les deux canaux d'envoi tombent, l'élève envoie sa demande
   // déjà rédigée depuis sa propre messagerie. Aucun lead perdu.
   const mailtoFallback = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
     `Demande de cours : ${form.prenom}`

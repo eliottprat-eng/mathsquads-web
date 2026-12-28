@@ -34,7 +34,7 @@ const sections = [
   {
     title: "4. Qui a accès à vos données ?",
     body: [
-      "Les demandes du formulaire nous parviennent par email via le prestataire FormSubmit (formsubmit.co), qui agit comme sous-traitant technique de transmission. Elles sont ensuite traitées uniquement par les cofondateurs de MathSquads.",
+      "Les demandes du formulaire nous parviennent par email via Google (Apps Script et Gmail) ou, en secours, via FormSubmit (formsubmit.co), qui agissent comme sous-traitants techniques de transmission. Elles sont ensuite traitées uniquement par les cofondateurs de MathSquads.",
       "Le site est hébergé par Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis, dont les serveurs peuvent être situés hors de l'Union européenne. Vercel adhère aux clauses contractuelles types de la Commission européenne.",
     ],
   },
