@@ -37,7 +37,7 @@ const requirements = [
 
 const process = [
   { title: "Candidature", text: "Tu remplis le formulaire de cette page." },
-  { title: "Entretien", text: "Un appel de 30 minutes avec l'équipe." },
+  { title: "Entretien", text: "Un appel de 10 à 15 minutes avec l'équipe." },
   { title: "Cours test", text: "Un cours fictif pour valider ta pédagogie." },
   { title: "Bienvenue", text: "Tu rejoins l'équipe et reçois tes premiers élèves." },
 ];
